@@ -22,7 +22,7 @@
     "failed": "Couldn't send. Check your connection and try again.",
     "retry": "Try again",
     "otherPlaceholder": "Tell us…",
-    "moreSurveys": "More JoduLabs surveys →",
+    "moreSurveys": "More surveys from JoduLabs →",
     "choose": "Choose…",
     "badContact": "Check the phone number or email.",
     "privacyLink": "Privacy policy",
@@ -69,8 +69,8 @@
     "WB": "West Bengal"
   },
   "list": {
-    "title": "JoduLabs Research Surveys",
-    "eyebrow": "JoduLabs Research",
+    "title": "Surveys by JoduLabs",
+    "eyebrow": "JoduLabs",
     "heading": "Surveys",
     "line": "Short surveys about how homes are planned and built in India. No sign-in needed.",
     "surveys": {
@@ -80,7 +80,7 @@
         "time": "2 minutes"
       },
       "residential-construction-market": {
-        "title": "Understanding How India Builds Homes",
+        "title": "How India Builds Homes",
         "line": "How houses get built, paid for and managed",
         "time": "4–6 minutes"
       }

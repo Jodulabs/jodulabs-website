@@ -1,4 +1,4 @@
-# JoduLabs Research surveys (jodu.io/survey)
+# JoduLabs surveys (jodu.io/survey)
 
 Small standalone pages, built apart from the company site by `vite.survey.config.ts` so a slow phone downloads
 only the survey. Answers go to `POST /api/survey` on api.jodu.io (`VITE_API_URL` overrides it locally).

@@ -1,4 +1,4 @@
-// jodu.io/survey: the JoduLabs Research surveys, in English. Links shared before this list existed opened the home
+// jodu.io/survey: the JoduLabs surveys, in English. Links shared before this list existed opened the home
 // survey here, so their source, language and campaign tags carry on to the survey picked, and a phone with one
 // unfinished survey goes straight back into it. "?list" always shows the list.
 import en from "./locales/en.json";
