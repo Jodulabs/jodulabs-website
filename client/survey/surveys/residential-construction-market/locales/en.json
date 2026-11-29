@@ -1,0 +1,900 @@
+{
+  "language": "English",
+  "ui": {
+    "title": "How India Builds Homes · JoduLabs",
+    "eyebrow": "India Home Construction Study · 4–6 minutes",
+    "introTitle": "How India Builds Homes",
+    "introSub": "Conducted by JoduLabs, the company behind Jodu, a house design platform for India.",
+    "introP1": "This study looks at how independent houses get built in India: how projects are planned and paid for, how materials are bought, and how homeowners, designers, contractors and suppliers work together.",
+    "introP2": "It is for anyone planning or building a house, anyone who has built one recently, and professionals who design, build, supervise or supply homes.",
+    "introP3": "The questions are about real experience. There are no right or wrong answers.",
+    "introP4": "Findings are shared only as combined results. No individual's answers are identified.",
+    "introAnon": "Taking part is voluntary. No sign-in is needed, and contact details are optional.",
+    "start": "Start survey",
+    "givebackTitle": "Would you like a follow-up interview or the study's findings?",
+    "givebackP": "Tick any that apply. Answers stay anonymous unless contact details are left below.",
+    "privacy": "Your responses will be used to understand residential construction practices and improve our research. If you choose to share contact details, we will use them only for the purposes you have selected. Research findings may be published in aggregated or anonymised form.",
+    "thanksTitle": "Thank you for sharing your experience.",
+    "thanksP1": "Your response contributes to our understanding of how homes are built across India.",
+    "thanksP2": "JoduLabs will keep studying how homes are built in India, and this response is part of that work.",
+    "thanksP3": "If you opted into research interviews or updates, we may contact you through the details you provided."
+  },
+  "wants": {
+    "research_interview": "The JoduLabs team may contact me for a short research interview.",
+    "research_updates": "Send me updates or findings from JoduLabs construction research.",
+    "product_updates": "Tell me when the Jodu app is available."
+  },
+  "questions": {
+    "respondent_role": {
+      "title": "Which of these best describes you?",
+      "hint": "More than one role? Pick the one that best describes your main involvement.",
+      "options": {
+        "homeowner": "Homeowner / someone planning to build a house",
+        "architect": "Architect / building designer",
+        "engineer": "Civil / structural engineer",
+        "contractor": "Contractor / builder / mestri",
+        "supplier": "Building material supplier / dealer",
+        "site_professional": "Site supervisor / project manager",
+        "other": "Other"
+      }
+    },
+    "respondent_location": {
+      "title": "Where is your construction project or business primarily located?",
+      "hint": "For a house: where it is being built, not the current home address. For a business: the main place of work.",
+      "fields": {
+        "state": "State / Union Territory",
+        "town": "Town / city / village"
+      }
+    },
+    "settlement_type": {
+      "title": "Which best describes this location?",
+      "options": {
+        "metro": "Large metropolitan city",
+        "city": "Other city",
+        "town": "Small town",
+        "peripheral": "Outskirts of a city or town",
+        "village": "Village / rural area",
+        "unsure": "Not sure"
+      }
+    },
+    "project_stage": {
+      "title": "Where are you in your house construction journey?",
+      "hint": "Answer about one house: the one being built now, the next one planned, or the one finished most recently.",
+      "options": {
+        "looking_for_land": "Looking for a plot",
+        "exploring": "Have a plot, exploring ideas",
+        "designing": "House plans or design are being prepared",
+        "preparing": "Plans are ready, preparing to start construction",
+        "under_construction": "Construction is going on",
+        "paused": "Construction has started but is currently paused",
+        "completed": "Completed construction in the last 3 years",
+        "older_completed": "Completed construction more than 3 years ago",
+        "other": "Other"
+      }
+    },
+    "project_type": {
+      "title": "What are you building or planning to build?",
+      "options": {
+        "new_family_home": "A new independent house for my family",
+        "replacement_home": "Rebuilding an existing house",
+        "home_with_rental": "A house with one or more rental portions",
+        "rental_building": "A residential building mainly for rental income",
+        "extension": "An additional floor or extension to an existing house",
+        "renovation": "Renovation or improvement of an existing house",
+        "other": "Other",
+        "undecided": "Not decided yet"
+      }
+    },
+    "construction_budget_band": {
+      "title": "What is or was your original estimated construction budget?",
+      "hint": "Exclude the cost of purchasing land. Include the construction work, materials, labour and related professional services within your planned construction scope.",
+      "options": {
+        "below_10l": "Below ₹10 lakh",
+        "10l_20l": "₹10 lakh to below ₹20 lakh",
+        "20l_30l": "₹20 lakh to below ₹30 lakh",
+        "30l_50l": "₹30 lakh to below ₹50 lakh",
+        "50l_75l": "₹50 lakh to below ₹75 lakh",
+        "75l_1cr": "₹75 lakh to below ₹1 crore",
+        "1cr_plus": "₹1 crore or more",
+        "unknown": "No clear budget yet",
+        "prefer_not_to_say": "Prefer not to say"
+      }
+    },
+    "construction_funding_sources": {
+      "title": "How are you financing, or planning to finance, your construction?",
+      "options": {
+        "savings": "Personal or household savings",
+        "ongoing_income": "Salary or business income during construction",
+        "housing_loan": "Bank or housing construction loan",
+        "other_loan": "Personal loan or other borrowing",
+        "family_support": "Financial support from family or relatives",
+        "government_assistance": "Government housing scheme or subsidy",
+        "asset_sale": "Sale of property, land or other assets",
+        "other": "Other",
+        "undecided": "Not decided",
+        "prefer_not_to_say": "Prefer not to say"
+      }
+    },
+    "contracting_model": {
+      "title": "How are you arranging, or planning to arrange, the construction work?",
+      "options": {
+        "self_managed": "I arrange materials and individual workers myself",
+        "labour_contract": "I purchase materials and a contractor / mestri provides labour",
+        "material_inclusive": "A contractor provides materials and labour for the main construction work",
+        "turnkey": "One contractor or company handles the complete house construction",
+        "professional_managed": "An architect, engineer or project manager coordinates different contractors",
+        "hybrid": "A combination of these arrangements",
+        "undecided": "Not decided yet",
+        "other": "Other"
+      }
+    },
+    "material_decision_maker": {
+      "title": "Who has the most influence over material brands, quality and specifications?",
+      "options": {
+        "owner": "Me or my family",
+        "contractor": "Contractor / builder / mestri",
+        "professional": "Architect or engineer",
+        "supplier": "Material dealer's recommendation",
+        "shared": "Decisions are shared",
+        "undecided": "Not decided",
+        "other": "Other"
+      }
+    },
+    "contractor_discovery_channel": {
+      "title": "How did you find your contractor or construction company?",
+      "options": {
+        "family_referral": "Friends or relatives",
+        "local_referral": "Neighbours or local recommendations",
+        "professional_referral": "Architect or engineer recommendation",
+        "supplier_referral": "Material supplier recommendation",
+        "previous_relationship": "I already knew or had worked with them",
+        "site_visit": "Saw their work at a construction site or completed house",
+        "online_search": "Google, website or online marketplace",
+        "social_media": "Social media",
+        "advertising": "Advertisement or local signage",
+        "not_selected": "Haven't selected a contractor",
+        "not_using_contractor": "Not using a main contractor",
+        "other": "Other"
+      }
+    },
+    "contractor_choice_reason": {
+      "title": "What mattered most when you chose your contractor?",
+      "options": {
+        "past_work": "Saw houses they had built",
+        "trusted_referral": "Recommended by someone I trust",
+        "known_personally": "Known to us or a relative",
+        "lowest_quote": "Lowest quote",
+        "clear_estimate": "Gave a clear written estimate",
+        "quick_start": "Could start soon",
+        "professional_chose": "Our engineer or architect chose them",
+        "other": "Other"
+      }
+    },
+    "design_payment_model": {
+      "title": "How did you obtain your house plan, and how was it paid for?",
+      "options": {
+        "separate_paid_fee": "Paid separately for design or house plans",
+        "bundled_construction": "Included in the construction contract",
+        "bundled_professional": "Included in engineering, approval or supervision fees",
+        "free_professional": "A professional provided it free without another paid service",
+        "free_other": "Obtained a free plan online or from another source",
+        "self_designed": "Prepared it myself or with family",
+        "no_plan": "Proceeded without a formal house plan",
+        "not_obtained": "Haven't obtained a plan yet",
+        "unknown": "Not sure",
+        "other": "Other"
+      }
+    },
+    "design_fee_band": {
+      "title": "Approximately how much did you pay separately for the house design or plans?",
+      "options": {
+        "below_5k": "Below ₹5,000",
+        "5k_15k": "₹5,000 to below ₹15,000",
+        "15k_30k": "₹15,000 to below ₹30,000",
+        "30k_50k": "₹30,000 to below ₹50,000",
+        "50k_1l": "₹50,000 to below ₹1 lakh",
+        "1l_plus": "₹1 lakh or more",
+        "unknown": "Not sure",
+        "prefer_not_to_say": "Prefer not to say"
+      }
+    },
+    "estimate_preparer": {
+      "title": "Who prepared your construction cost estimate before work began, or who is preparing it now?",
+      "options": {
+        "architect": "Architect / designer",
+        "engineer": "Civil / structural engineer",
+        "contractor": "Contractor / builder",
+        "construction_company": "Construction company",
+        "independent_estimator": "Independent estimator / quantity surveyor",
+        "owner": "Me or my family",
+        "multiple": "Multiple people provided estimates",
+        "no_estimate": "No estimate was prepared",
+        "not_yet": "Not reached this stage",
+        "other": "Other"
+      }
+    },
+    "estimate_confidence": {
+      "title": "When you saw the estimate, how sure were you that it was right?",
+      "options": {
+        "very_sure": "Very sure",
+        "fairly_sure": "Fairly sure",
+        "not_sure": "Not sure",
+        "distrusted": "I didn't trust it"
+      }
+    },
+    "homeowner_worry": {
+      "title": "What worries you most about building your house?",
+      "options": {
+        "over_budget": "Going over budget",
+        "being_cheated": "Being cheated by a contractor or supplier",
+        "poor_quality": "Poor construction quality",
+        "delays": "Delays",
+        "approvals": "Getting approvals",
+        "money_runs_out": "Money running out midway",
+        "family_disagreement": "Disagreements in the family",
+        "nothing": "Nothing in particular",
+        "other": "Other"
+      }
+    },
+    "homeowner_construction_challenges": {
+      "title": "What have been your biggest difficulties so far?",
+      "options": {
+        "land": "Finding or purchasing a suitable plot",
+        "budget": "Understanding how much construction will cost",
+        "finance": "Arranging money or construction finance",
+        "requirements": "Explaining what I want in my house",
+        "design_understanding": "Understanding drawings or visualising the house",
+        "professional_selection": "Finding a trustworthy engineer or architect",
+        "contractor_selection": "Finding a trustworthy contractor",
+        "quotation_comparison": "Comparing construction quotations",
+        "approvals": "Obtaining permissions and approvals",
+        "material_selection": "Selecting suitable materials and brands",
+        "procurement": "Purchasing and arranging material deliveries",
+        "cost_overrun": "Unexpected expenses or exceeding the budget",
+        "quality": "Ensuring construction quality",
+        "coordination": "Coordinating workers, contractors and professionals",
+        "delay": "Construction delays",
+        "payment_disputes": "Payment or contractual disputes",
+        "design_changes": "Changes after construction started",
+        "none": "No major difficulty so far",
+        "other": "Other"
+      }
+    },
+    "budget_variance": {
+      "title": "Compared with your original construction budget, what was the final expenditure?",
+      "options": {
+        "below": "Below the original budget",
+        "on_budget": "Approximately as budgeted",
+        "above_under_10": "Less than 10% above budget",
+        "above_10_25": "10–25% above budget",
+        "above_25_50": "More than 25%, up to 50% above budget",
+        "above_50": "More than 50% above budget",
+        "scope_changed": "The project scope changed too much to compare",
+        "no_budget": "I did not have an original budget",
+        "unknown": "Not sure"
+      }
+    },
+    "cost_overrun_reasons": {
+      "title": "What contributed most to the additional expenditure?",
+      "options": {
+        "design_changes": "Changes in design or requirements",
+        "scope_additions": "Additional construction or work",
+        "material_inflation": "Material prices increased",
+        "labour_inflation": "Labour costs increased",
+        "estimate_error": "The original estimate was incomplete or inaccurate",
+        "site_conditions": "Unexpected soil or site conditions",
+        "rework": "Mistakes, defects or work that had to be redone",
+        "delay": "Construction delays",
+        "specification_upgrade": "Upgraded materials or finishes",
+        "other": "Other",
+        "unknown": "Not sure"
+      }
+    },
+    "homeowner_open_feedback": {
+      "title": "Based on your experience so far, what is one thing you wish had been easier about building your house?"
+    },
+    "professional_annual_projects": {
+      "title": "Approximately how many independent residential projects have you worked on in the last 12 months?",
+      "options": {
+        "none": "0",
+        "1_5": "1–5",
+        "6_15": "6–15",
+        "16_40": "16–40",
+        "40_plus": "More than 40",
+        "unsure": "Not sure"
+      }
+    },
+    "professional_services": {
+      "title": "Which services do you currently provide for residential construction?",
+      "options": {
+        "architectural_design": "Architectural design and drawings",
+        "structural_engineering": "Structural engineering",
+        "visualisation_3d": "3D visualisation",
+        "estimation": "Quantity takeoff and estimation",
+        "approvals": "Building approval assistance",
+        "site_supervision": "Site supervision",
+        "project_management": "Project management",
+        "contracting": "Construction contracting",
+        "procurement": "Material sourcing or procurement",
+        "interior_design": "Interior design",
+        "other": "Other"
+      }
+    },
+    "professional_client_budget_band": {
+      "title": "What is the typical construction budget of your independent residential clients, excluding land?",
+      "options": {
+        "below_10l": "Below ₹10 lakh",
+        "10l_20l": "₹10 lakh to below ₹20 lakh",
+        "20l_30l": "₹20 lakh to below ₹30 lakh",
+        "30l_50l": "₹30 lakh to below ₹50 lakh",
+        "50l_75l": "₹50 lakh to below ₹75 lakh",
+        "75l_1cr": "₹75 lakh to below ₹1 crore",
+        "1cr_plus": "₹1 crore or more",
+        "varies": "Varies considerably",
+        "unsure": "Not sure"
+      }
+    },
+    "professional_acquisition_channels": {
+      "title": "Where do most of your residential clients come from?",
+      "options": {
+        "client_referrals": "Previous clients and referrals",
+        "local_relationships": "Friends and local relationships",
+        "contractor_referrals": "Contractor referrals",
+        "professional_referrals": "Other professional referrals",
+        "walk_in": "Walk-in customers",
+        "online_enquiries": "Google or website enquiries",
+        "social_media": "Social media",
+        "paid_advertising": "Paid advertising",
+        "marketplaces": "Online marketplaces",
+        "other": "Other"
+      }
+    },
+    "professional_design_pricing": {
+      "title": "How do you usually charge for residential design or house plans?",
+      "options": {
+        "fixed_fee": "Fixed project fee",
+        "per_sqft": "Fee per square foot",
+        "percent_of_cost": "Percentage of construction cost",
+        "hourly": "Hourly or consultation fee",
+        "in_engineering_fees": "Included in engineering or supervision charges",
+        "in_construction_contract": "Included in construction contracts",
+        "free_for_leads": "Provided free to acquire potential customers",
+        "not_provided": "Not a service I provide",
+        "other": "Other"
+      }
+    },
+    "professional_design_fee_band": {
+      "title": "When you charge separately for house design, what is your typical total fee per project?",
+      "options": {
+        "below_5k": "Below ₹5,000",
+        "5k_15k": "₹5,000 to below ₹15,000",
+        "15k_30k": "₹15,000 to below ₹30,000",
+        "30k_50k": "₹30,000 to below ₹50,000",
+        "50k_1l": "₹50,000 to below ₹1 lakh",
+        "1l_plus": "₹1 lakh or more",
+        "varies": "Varies considerably",
+        "unknown": "Not sure",
+        "prefer_not_to_say": "Prefer not to say",
+        "not_applicable": "Not applicable"
+      }
+    },
+    "professional_primary_revenue_activity": {
+      "title": "Which service contributes the largest share of your residential construction-related business revenue?",
+      "options": {
+        "architectural_design": "Architectural design and drawings",
+        "structural_engineering": "Structural engineering",
+        "estimation": "Estimation and quantity surveying",
+        "approvals": "Approval assistance",
+        "site_supervision": "Site supervision",
+        "project_management": "Project management",
+        "contracting": "Construction contracting",
+        "procurement": "Procurement or material supply",
+        "interior_design": "Interior design",
+        "varies": "Varies considerably",
+        "other": "Other",
+        "prefer_not_to_say": "Prefer not to say"
+      }
+    },
+    "professional_free_design_expectation": {
+      "title": "How often do residential customers expect initial house plans without a separate design fee?",
+      "options": {
+        "never": "Never",
+        "rarely": "Rarely",
+        "sometimes": "Sometimes",
+        "frequently": "Frequently",
+        "almost_always": "Almost always",
+        "not_applicable": "Not applicable to my work"
+      }
+    },
+    "professional_dropout_reason": {
+      "title": "When a client doesn't go ahead after your first plans, what is the usual reason?",
+      "options": {
+        "fee_too_high": "They found the fee too high",
+        "free_plans_elsewhere": "A contractor offered plans for free",
+        "ideas_only": "They only wanted ideas",
+        "project_postponed": "They postponed or dropped the project",
+        "other_designer": "They went to another designer",
+        "rarely_happens": "This rarely happens",
+        "other": "Other"
+      }
+    },
+    "professional_tools": {
+      "title": "Which tools do you currently use for residential projects?",
+      "options": {
+        "paper": "Hand drawings or paper",
+        "cad_2d": "AutoCAD or other 2D CAD software",
+        "bim": "Revit or other BIM software",
+        "modelling_3d": "SketchUp or other 3D modelling software",
+        "structural_software": "Structural analysis software",
+        "spreadsheets": "Excel or spreadsheets",
+        "estimation_software": "Estimation or BOQ software",
+        "project_software": "Project management software",
+        "whatsapp": "WhatsApp",
+        "ai_assistants": "AI assistants",
+        "other": "Other"
+      }
+    },
+    "professional_downstream_involvement": {
+      "title": "After the house drawings are finalised, how are you usually involved in the project?",
+      "options": {
+        "involvement_ends": "My involvement normally ends",
+        "estimates": "Preparing quantities or estimates",
+        "approvals": "Obtaining approvals",
+        "contractor_selection": "Helping select contractors",
+        "material_advice": "Advising on materials",
+        "periodic_inspections": "Periodic site inspections",
+        "regular_supervision": "Regular site supervision",
+        "full_management": "Managing the entire construction process",
+        "construction_services": "Providing construction services directly",
+        "other": "Other"
+      }
+    },
+    "professional_business_challenges": {
+      "title": "Which activities cause the greatest difficulties in your residential construction business?",
+      "options": {
+        "finding_clients": "Finding new clients",
+        "low_fees": "Low professional fees",
+        "free_expectations": "Clients expecting free services",
+        "requirements": "Understanding client requirements",
+        "revisions": "Repeated design revisions",
+        "drawings": "Preparing drawings",
+        "estimates": "Preparing accurate estimates",
+        "coordination": "Coordinating with other professionals",
+        "change_communication": "Communicating changes to contractors",
+        "approvals": "Construction approvals",
+        "site_quality": "Site supervision and quality",
+        "unpaid_fees": "Delayed or unpaid fees",
+        "software_costs": "Software costs",
+        "other": "Other",
+        "none": "No major difficulties"
+      }
+    },
+    "professional_open_feedback": {
+      "title": "What is one recurring problem in your work that you wish the construction industry handled better?"
+    },
+    "contractor_annual_projects": {
+      "title": "How many independent residential projects have you worked on in the last 12 months?",
+      "options": {
+        "none": "0",
+        "1_5": "1–5",
+        "6_15": "6–15",
+        "16_40": "16–40",
+        "40_plus": "More than 40",
+        "unsure": "Not sure"
+      }
+    },
+    "contractor_service_models": {
+      "title": "What types of construction work do you undertake?",
+      "options": {
+        "labour_only": "Labour-only construction contracts",
+        "material_inclusive": "Civil construction with materials and labour",
+        "turnkey": "Complete turnkey house construction",
+        "specialist": "Specialist or trade-specific construction",
+        "renovation": "Renovation and extension work",
+        "resale_building": "Building houses for resale",
+        "project_management": "Construction project management",
+        "other": "Other"
+      }
+    },
+    "contractor_project_budget_band": {
+      "title": "What is the typical total construction budget of the residential projects you work on, excluding land?",
+      "hint": "The customer's whole project budget, not only your own contract value.",
+      "options": {
+        "below_10l": "Below ₹10 lakh",
+        "10l_20l": "₹10 lakh to below ₹20 lakh",
+        "20l_30l": "₹20 lakh to below ₹30 lakh",
+        "30l_50l": "₹30 lakh to below ₹50 lakh",
+        "50l_75l": "₹50 lakh to below ₹75 lakh",
+        "75l_1cr": "₹75 lakh to below ₹1 crore",
+        "1cr_plus": "₹1 crore or more",
+        "varies": "Varies considerably",
+        "unsure": "Not sure"
+      }
+    },
+    "contractor_acquisition_channels": {
+      "title": "Where do most of your residential construction customers come from?",
+      "options": {
+        "customer_referrals": "Previous customers and referrals",
+        "local_relationships": "Friends, relatives and local relationships",
+        "professional_referrals": "Architect or engineer referrals",
+        "supplier_referrals": "Material supplier referrals",
+        "site_visibility": "Customers who see my work at construction sites",
+        "local_advertising": "Local advertisements",
+        "online_search": "Google or website",
+        "social_media": "Social media",
+        "marketplaces": "Online marketplaces",
+        "other": "Other"
+      }
+    },
+    "contractor_selection_reason": {
+      "title": "Why do customers usually choose you over other contractors?",
+      "options": {
+        "past_work": "Houses I have built",
+        "referrals": "Referrals from past customers",
+        "known_locally": "Known locally",
+        "lower_price": "Lower price",
+        "clear_estimate": "Clear written estimate",
+        "quick_start": "Can start soon",
+        "professional_recommendation": "An architect or engineer recommends me",
+        "other": "Other"
+      }
+    },
+    "contractor_plan_source": {
+      "title": "Who usually provides the house plan for your construction projects?",
+      "options": {
+        "owner_brings": "The homeowner brings an existing plan",
+        "owner_professional": "An architect or engineer working with the homeowner",
+        "own_professional": "An architect or engineer working with me",
+        "in_house": "My own business prepares the plan",
+        "basic_self": "I prepare a basic plan myself",
+        "no_drawings": "We often work without formal architectural drawings",
+        "varies": "It varies",
+        "other": "Other"
+      }
+    },
+    "contractor_design_model": {
+      "title": "Does your business offer house plans or design services to customers?",
+      "options": {
+        "free_before_award": "Yes, free before customers award a construction contract",
+        "in_package": "Yes, included in the construction package",
+        "charged_separately": "Yes, charged separately",
+        "external_paid_by_owner": "Yes, provided by an external professional whom the customer pays",
+        "no": "No",
+        "other": "Other"
+      }
+    },
+    "contractor_quotation_methods": {
+      "title": "How do you usually prepare construction quotations?",
+      "options": {
+        "per_sqft": "Rate per square foot",
+        "itemised": "Itemised quantities and rates",
+        "lump_sum": "Lump-sum estimate based on experience",
+        "labour_rates": "Labour rates or measured work quantities",
+        "professional_estimate": "Estimates provided by engineers or architects",
+        "spreadsheets": "Excel or spreadsheets",
+        "estimation_software": "Estimation software",
+        "other": "Other"
+      }
+    },
+    "contractor_quote_overrun": {
+      "title": "How often does a project's final cost go above your quotation?",
+      "options": {
+        "rarely": "Rarely",
+        "sometimes": "Sometimes",
+        "often": "Often",
+        "almost_always": "Almost always"
+      }
+    },
+    "contractor_payment_arrangements": {
+      "title": "How do customers normally pay you during construction?",
+      "options": {
+        "advance": "Advance before starting",
+        "weekly": "Weekly payments",
+        "monthly": "Monthly payments",
+        "milestones": "Construction milestone payments",
+        "measured_work": "Payments based on measured completed work",
+        "materials_as_needed": "Payments for materials when needed",
+        "final_payment": "Final payment after completion",
+        "retention": "Retention or withheld payments until defects are resolved",
+        "other": "Other"
+      }
+    },
+    "contractor_supplier_credit": {
+      "title": "Do you purchase construction materials on credit from suppliers?",
+      "options": {
+        "regularly": "Regularly",
+        "sometimes": "Sometimes",
+        "rarely": "Rarely",
+        "never": "Never",
+        "not_purchasing": "I do not purchase materials",
+        "prefer_not_to_say": "Prefer not to say"
+      }
+    },
+    "contractor_tools": {
+      "title": "Which tools do you use to manage construction projects?",
+      "options": {
+        "paper": "Notebook or paper records",
+        "whatsapp": "WhatsApp",
+        "phone": "Phone calls",
+        "spreadsheets": "Excel or spreadsheets",
+        "accounting_software": "Accounting software",
+        "estimation_software": "Estimation software",
+        "project_software": "Construction project management software",
+        "attendance_software": "Labour attendance software",
+        "no_system": "No regular system",
+        "other": "Other"
+      }
+    },
+    "contractor_business_challenges": {
+      "title": "Which problems have the greatest financial or operational impact on your business?",
+      "options": {
+        "finding_customers": "Finding enough customers",
+        "low_price_competition": "Competing with low-price quotations",
+        "estimates": "Inaccurate estimates",
+        "material_prices": "Material price changes",
+        "material_delays": "Delayed material deliveries",
+        "labour_availability": "Labour availability",
+        "labour_productivity": "Labour productivity",
+        "customer_changes": "Changes requested by customers",
+        "drawing_problems": "Incomplete or incorrect drawings",
+        "rework": "Construction mistakes and rework",
+        "site_coordination": "Site coordination",
+        "payment_delays": "Delayed customer payments",
+        "working_capital": "Managing working capital",
+        "project_delays": "Project delays",
+        "disputes": "Disputes and complaints",
+        "other": "Other",
+        "none": "No major difficulties"
+      }
+    },
+    "contractor_open_feedback": {
+      "title": "What is one thing that would make running your construction business easier?"
+    },
+    "supplier_business_type": {
+      "title": "Which best describes your business?",
+      "options": {
+        "manufacturer": "Manufacturer",
+        "distributor": "Distributor / stockist",
+        "wholesale": "Wholesale supplier",
+        "retail_dealer": "Local retail dealer",
+        "online": "Online material supplier",
+        "transport": "Transport or material delivery business",
+        "other": "Other"
+      }
+    },
+    "supplier_material_categories": {
+      "title": "Which construction materials do you supply?",
+      "options": {
+        "cement": "Cement",
+        "steel": "Steel and reinforcement",
+        "bricks_blocks": "Bricks and blocks",
+        "sand_aggregates": "Sand and aggregates",
+        "ready_mix": "Ready-mix concrete",
+        "plumbing": "Plumbing materials",
+        "electrical": "Electrical materials",
+        "tiles_flooring": "Tiles and flooring",
+        "paints_waterproofing": "Paints and waterproofing products",
+        "doors_windows": "Doors and windows",
+        "sanitaryware": "Sanitaryware and fittings",
+        "chemicals": "Construction chemicals",
+        "timber_interiors": "Timber and interior materials",
+        "other": "Other"
+      }
+    },
+    "supplier_customer_segments": {
+      "title": "Who are your primary customers?",
+      "options": {
+        "homeowners": "Individual homeowners",
+        "contractors": "Civil contractors and mestris",
+        "professionals": "Architects and engineers",
+        "small_builders": "Small builders",
+        "developers": "Large real estate developers",
+        "dealers": "Other dealers or distributors",
+        "institutional": "Institutional and government projects",
+        "other": "Other"
+      }
+    },
+    "supplier_monthly_residential_projects": {
+      "title": "Approximately how many independent residential construction projects do you supply materials to in a typical month?",
+      "options": {
+        "none": "None",
+        "1_5": "1–5",
+        "6_15": "6–15",
+        "16_40": "16–40",
+        "41_100": "41–100",
+        "100_plus": "More than 100",
+        "hard_to_say": "Difficult to estimate"
+      }
+    },
+    "supplier_acquisition_channels": {
+      "title": "How do most new customers discover your business?",
+      "options": {
+        "shop_location": "Local shop or business location",
+        "customer_referrals": "Existing customer referrals",
+        "contractor_relationships": "Contractor relationships",
+        "professional_recommendations": "Architect or engineer recommendations",
+        "manufacturer_referrals": "Manufacturer or distributor referrals",
+        "sales_reps": "Sales representatives",
+        "online_search": "Online search",
+        "social_media": "Social media",
+        "other": "Other"
+      }
+    },
+    "supplier_brand_decision_maker": {
+      "title": "Who generally has the most influence over which brand or specification is purchased?",
+      "options": {
+        "homeowner": "Homeowner",
+        "contractor": "Contractor",
+        "professional": "Architect or engineer",
+        "site_supervisor": "Site supervisor",
+        "supplier": "Our recommendation as a supplier",
+        "depends": "Depends on the material",
+        "other": "Other"
+      }
+    },
+    "supplier_order_placer": {
+      "title": "Who usually places orders for independent residential construction projects?",
+      "options": {
+        "homeowner": "Homeowner",
+        "contractor": "Contractor / mestri",
+        "professional": "Engineer or architect",
+        "site_supervisor": "Site supervisor / project manager",
+        "subcontractors": "Specialist subcontractors",
+        "varies": "It varies",
+        "other": "Other"
+      }
+    },
+    "supplier_order_channels": {
+      "title": "How do you usually receive material orders?",
+      "options": {
+        "shop_visits": "Customers visiting the shop",
+        "phone": "Phone calls",
+        "whatsapp": "WhatsApp messages",
+        "sales_reps": "Sales representatives",
+        "purchase_orders": "Written purchase orders",
+        "website_app": "Website or app",
+        "procurement_platforms": "Online procurement platforms",
+        "other": "Other"
+      }
+    },
+    "supplier_credit_practice": {
+      "title": "Do you supply construction materials on credit to contractors or homeowners?",
+      "options": {
+        "regularly": "Regularly",
+        "sometimes": "Sometimes",
+        "rarely": "Rarely",
+        "never": "Never",
+        "prefer_not_to_say": "Prefer not to say"
+      }
+    },
+    "supplier_contractor_loyalty": {
+      "title": "Why do contractors keep buying from the same dealer?",
+      "options": {
+        "credit": "Materials on credit",
+        "price": "Price",
+        "fast_delivery": "Fast delivery",
+        "relationship": "A long relationship",
+        "brand_range": "The brands we stock",
+        "other": "Other"
+      }
+    },
+    "supplier_business_challenges": {
+      "title": "Which problems have the greatest impact on your business?",
+      "options": {
+        "finding_customers": "Finding new customers",
+        "price_competition": "Price competition",
+        "price_changes": "Changing material prices",
+        "low_margins": "Low margins",
+        "payment_delays": "Delayed customer payments",
+        "credit_recovery": "Recovering credit",
+        "inventory": "Inventory management",
+        "demand": "Unpredictable customer demand",
+        "availability": "Material availability",
+        "transport": "Transportation and delivery",
+        "wrong_orders": "Incorrect orders or returns",
+        "site_coordination": "Coordination with construction sites",
+        "other": "Other",
+        "none": "No major difficulties"
+      }
+    },
+    "supplier_open_feedback": {
+      "title": "What is one thing that would make supplying materials to residential construction projects easier?"
+    },
+    "manager_annual_projects": {
+      "title": "Approximately how many independent residential projects have you supervised or managed in the last 12 months?",
+      "options": {
+        "none": "0",
+        "1_5": "1–5",
+        "6_15": "6–15",
+        "16_40": "16–40",
+        "40_plus": "More than 40",
+        "unsure": "Not sure"
+      }
+    },
+    "manager_engagement_model": {
+      "title": "Who usually engages or employs you?",
+      "options": {
+        "homeowner": "Homeowner directly",
+        "contractor": "Civil contractor",
+        "construction_company": "Construction company",
+        "consultancy": "Architect or engineering consultancy",
+        "pm_company": "Independent project management company",
+        "self_employed": "Self-employed / independent consultant",
+        "other": "Other"
+      }
+    },
+    "manager_responsibilities": {
+      "title": "Which activities are normally part of your responsibilities?",
+      "options": {
+        "site_supervision": "Site supervision",
+        "labour_coordination": "Labour coordination",
+        "quantity_verification": "Material quantity verification",
+        "purchasing": "Material purchasing",
+        "deliveries": "Delivery coordination",
+        "scheduling": "Scheduling",
+        "quality_inspections": "Construction quality inspections",
+        "cost_tracking": "Cost tracking",
+        "payment_verification": "Payment verification",
+        "homeowner_communication": "Communication with homeowners",
+        "professional_coordination": "Coordination with architects and engineers",
+        "other": "Other"
+      }
+    },
+    "manager_project_information": {
+      "title": "Which documents or information do you usually receive before construction begins?",
+      "options": {
+        "architectural_drawings": "Architectural drawings",
+        "structural_drawings": "Structural drawings",
+        "services_drawings": "Electrical and plumbing drawings",
+        "specifications": "Material specifications",
+        "boq": "Itemised BOQ",
+        "budget": "Construction budget",
+        "schedule": "Work schedule",
+        "contract": "Written contract or agreed scope",
+        "approvals": "Approval documents",
+        "little_or_none": "Usually little or no formal documentation",
+        "other": "Other"
+      }
+    },
+    "manager_tools": {
+      "title": "What tools do you normally use to coordinate construction?",
+      "options": {
+        "paper": "Notebook or paper",
+        "phone": "Phone calls",
+        "whatsapp": "WhatsApp",
+        "spreadsheets": "Excel or spreadsheets",
+        "construction_software": "Construction management software",
+        "accounting_software": "Accounting or billing software",
+        "other": "Other",
+        "no_system": "No regular system"
+      }
+    },
+    "manager_business_challenges": {
+      "title": "What problems most frequently affect construction progress or quality?",
+      "options": {
+        "incomplete_drawings": "Incomplete drawings or specifications",
+        "changes": "Changes requested during construction",
+        "delayed_decisions": "Delayed decisions or approvals",
+        "material_shortages": "Material shortages",
+        "delayed_deliveries": "Delayed deliveries",
+        "labour_shortages": "Labour shortages",
+        "estimates": "Incorrect estimates",
+        "workmanship": "Poor workmanship",
+        "rework": "Rework",
+        "payment_delays": "Payment delays",
+        "coordination": "Poor coordination between professionals",
+        "other": "Other",
+        "none": "No major problems"
+      }
+    },
+    "manager_open_feedback": {
+      "title": "What is one thing that would make managing residential construction projects easier?"
+    },
+    "other_construction_role": {
+      "title": "How are you involved in residential construction?"
+    },
+    "other_construction_experience": {
+      "title": "What challenges or opportunities have you observed in residential construction in India?"
+    }
+  }
+}

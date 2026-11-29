@@ -1,19 +1,24 @@
-// The survey at jodu.io/survey is its own small page, built apart from the company site so a slow phone
-// downloads only the survey. Output: dist/public/survey.html and dist/public/survey-assets/.
+// The surveys at jodu.io/survey are small pages of their own, built apart from the company site so a slow phone
+// downloads only the survey. Output: dist/public/survey.html (the list), dist/public/survey/<page>.html and
+// dist/public/survey-assets/.
 import fs from "node:fs";
 import path from "node:path";
 import { defineConfig } from "vite";
 
 const root = path.resolve(import.meta.dirname, "client", "survey");
 
-/** Every locales/<code>.json is a language; its "language" key is the name on the language button. */
-function languages(): Record<string, string> {
-  const dir = path.join(root, "locales");
+/** surveys/<id>/locales/<code>.json is a language of that survey; its "language" key names the language button. */
+function languages(): Record<string, Record<string, string>> {
+  const surveys = path.join(root, "surveys");
   return Object.fromEntries(
-    fs
-      .readdirSync(dir)
-      .filter(file => file.endsWith(".json"))
-      .map(file => [file.slice(0, -".json".length), JSON.parse(fs.readFileSync(path.join(dir, file), "utf-8")).language]),
+    fs.readdirSync(surveys).map(id => {
+      const dir = path.join(surveys, id, "locales");
+      const codes = fs
+        .readdirSync(dir)
+        .filter(file => file.endsWith(".json"))
+        .map(file => [file.slice(0, -".json".length), JSON.parse(fs.readFileSync(path.join(dir, file), "utf-8")).language]);
+      return [id, Object.fromEntries(codes)];
+    }),
   );
 }
 
@@ -27,7 +32,13 @@ export default defineConfig({
     emptyOutDir: false,
     assetsDir: "survey-assets",
     target: "es2019",
-    rollupOptions: { input: path.join(root, "survey.html") },
+    rollupOptions: {
+      input: {
+        list: path.join(root, "survey.html"),
+        "home-design": path.join(root, "survey", "home-design.html"),
+        "home-construction": path.join(root, "survey", "home-construction.html"),
+      },
+    },
   },
   server: { port: 3100, strictPort: false, host: true },
 });

@@ -1,4 +1,7 @@
 {
+  "survey": "home-design",
+  "version": 1,
+  "role_question": "role",
   "questions": {
     "role": {"type": "single", "options": ["owner", "engineer", "contractor", "other"], "other_text": true},
     "stage": {"type": "single", "options": ["plot-search", "have-plot", "plan", "building", "built"]},
@@ -26,5 +29,5 @@
     "pro": ["role", "volume", "unknown", "capture", "revisions", "lateWhy", "hardQ", "talk"]
   },
   "role_paths": {"owner": "owner", "other": "owner", "engineer": "pro", "contractor": "pro"},
-  "wants": ["early", "call"]
+  "contact": {"wants": ["early", "call"], "fields": ["name", "phone", "email", "town"]}
 }
