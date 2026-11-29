@@ -43,8 +43,7 @@
       "hint": "For a house: where it is being built, not the current home address. For a business: the main place of work.",
       "fields": {
         "state": "State / Union Territory",
-        "town": "Town / city / village",
-        "pin": "PIN code"
+        "town": "Town / city / village"
       }
     },
     "settlement_type": {
@@ -86,42 +85,17 @@
         "undecided": "Not decided yet"
       }
     },
-    "built_up_area_band": {
-      "title": "Approximately how much total floor area are you building?",
-      "hint": "Include the area of all floors being constructed. For an extension, include only the new area being added.",
-      "options": {
-        "below_600": "Below 600 sq. ft.",
-        "600_1199": "600–1,199 sq. ft.",
-        "1200_1999": "1,200–1,999 sq. ft.",
-        "2000_2999": "2,000–2,999 sq. ft.",
-        "3000_4999": "3,000–4,999 sq. ft.",
-        "5000_plus": "5,000 sq. ft. or more",
-        "unknown": "Not sure / not decided"
-      }
-    },
-    "building_storeys": {
-      "title": "How many floors will the building have after construction is complete?",
-      "options": {
-        "ground_only": "Ground floor only",
-        "g_plus_1": "Ground + 1 floor",
-        "g_plus_2": "Ground + 2 floors",
-        "g_plus_3": "Ground + 3 floors",
-        "g_plus_4_or_more": "Ground + 4 or more floors",
-        "undecided": "Not decided"
-      }
-    },
     "construction_budget_band": {
       "title": "What is or was your original estimated construction budget?",
       "hint": "Exclude the cost of purchasing land. Include the construction work, materials, labour and related professional services within your planned construction scope.",
       "options": {
-        "below_5l": "Below ₹5 lakh",
-        "5l_10l": "₹5 lakh to below ₹10 lakh",
-        "10l_25l": "₹10 lakh to below ₹25 lakh",
-        "25l_50l": "₹25 lakh to below ₹50 lakh",
+        "below_10l": "Below ₹10 lakh",
+        "10l_20l": "₹10 lakh to below ₹20 lakh",
+        "20l_30l": "₹20 lakh to below ₹30 lakh",
+        "30l_50l": "₹30 lakh to below ₹50 lakh",
         "50l_75l": "₹50 lakh to below ₹75 lakh",
         "75l_1cr": "₹75 lakh to below ₹1 crore",
-        "1cr_2cr": "₹1 crore to below ₹2 crore",
-        "2cr_plus": "₹2 crore or more",
+        "1cr_plus": "₹1 crore or more",
         "unknown": "No clear budget yet",
         "prefer_not_to_say": "Prefer not to say"
       }
@@ -154,18 +128,6 @@
         "other": "Other"
       }
     },
-    "material_purchaser": {
-      "title": "Who usually places orders and purchases construction materials?",
-      "options": {
-        "owner": "Me or my family",
-        "contractor": "Main contractor / builder / mestri",
-        "professional": "Architect, engineer or project manager",
-        "specialist": "Individual trade contractors",
-        "shared": "It varies depending on the material",
-        "undecided": "Not decided",
-        "other": "Other"
-      }
-    },
     "material_decision_maker": {
       "title": "Who has the most influence over material brands, quality and specifications?",
       "options": {
@@ -192,6 +154,19 @@
         "advertising": "Advertisement or local signage",
         "not_selected": "Haven't selected a contractor",
         "not_using_contractor": "Not using a main contractor",
+        "other": "Other"
+      }
+    },
+    "contractor_choice_reason": {
+      "title": "What mattered most when you chose your contractor?",
+      "options": {
+        "past_work": "Saw houses they had built",
+        "trusted_referral": "Recommended by someone I trust",
+        "known_personally": "Known to us or a relative",
+        "lowest_quote": "Lowest quote",
+        "clear_estimate": "Gave a clear written estimate",
+        "quick_start": "Could start soon",
+        "professional_chose": "Our engineer or architect chose them",
         "other": "Other"
       }
     },
@@ -238,6 +213,29 @@
         "other": "Other"
       }
     },
+    "estimate_confidence": {
+      "title": "When you saw the estimate, how sure were you that it was right?",
+      "options": {
+        "very_sure": "Very sure",
+        "fairly_sure": "Fairly sure",
+        "not_sure": "Not sure",
+        "distrusted": "I didn't trust it"
+      }
+    },
+    "homeowner_worry": {
+      "title": "What worries you most about building your house?",
+      "options": {
+        "over_budget": "Going over budget",
+        "being_cheated": "Being cheated by a contractor or supplier",
+        "poor_quality": "Poor construction quality",
+        "delays": "Delays",
+        "approvals": "Getting approvals",
+        "money_runs_out": "Money running out midway",
+        "family_disagreement": "Disagreements in the family",
+        "nothing": "Nothing in particular",
+        "other": "Other"
+      }
+    },
     "homeowner_construction_challenges": {
       "title": "What have been your biggest difficulties so far?",
       "options": {
@@ -260,22 +258,6 @@
         "design_changes": "Changes after construction started",
         "none": "No major difficulty so far",
         "other": "Other"
-      }
-    },
-    "final_construction_cost_band": {
-      "title": "Approximately how much did you finally spend on construction?",
-      "hint": "Use the same construction scope as your original budget. Exclude land acquisition costs.",
-      "options": {
-        "below_5l": "Below ₹5 lakh",
-        "5l_10l": "₹5 lakh to below ₹10 lakh",
-        "10l_25l": "₹10 lakh to below ₹25 lakh",
-        "25l_50l": "₹25 lakh to below ₹50 lakh",
-        "50l_75l": "₹50 lakh to below ₹75 lakh",
-        "75l_1cr": "₹75 lakh to below ₹1 crore",
-        "1cr_2cr": "₹1 crore to below ₹2 crore",
-        "2cr_plus": "₹2 crore or more",
-        "unsure": "Not sure",
-        "prefer_not_to_say": "Prefer not to say"
       }
     },
     "budget_variance": {
@@ -341,14 +323,13 @@
     "professional_client_budget_band": {
       "title": "What is the typical construction budget of your independent residential clients, excluding land?",
       "options": {
-        "below_5l": "Below ₹5 lakh",
-        "5l_10l": "₹5 lakh to below ₹10 lakh",
-        "10l_25l": "₹10 lakh to below ₹25 lakh",
-        "25l_50l": "₹25 lakh to below ₹50 lakh",
+        "below_10l": "Below ₹10 lakh",
+        "10l_20l": "₹10 lakh to below ₹20 lakh",
+        "20l_30l": "₹20 lakh to below ₹30 lakh",
+        "30l_50l": "₹30 lakh to below ₹50 lakh",
         "50l_75l": "₹50 lakh to below ₹75 lakh",
         "75l_1cr": "₹75 lakh to below ₹1 crore",
-        "1cr_2cr": "₹1 crore to below ₹2 crore",
-        "2cr_plus": "₹2 crore or more",
+        "1cr_plus": "₹1 crore or more",
         "varies": "Varies considerably",
         "unsure": "Not sure"
       }
@@ -425,6 +406,18 @@
         "not_applicable": "Not applicable to my work"
       }
     },
+    "professional_dropout_reason": {
+      "title": "When a client doesn't go ahead after your first plans, what is the usual reason?",
+      "options": {
+        "fee_too_high": "They found the fee too high",
+        "free_plans_elsewhere": "A contractor offered plans for free",
+        "ideas_only": "They only wanted ideas",
+        "project_postponed": "They postponed or dropped the project",
+        "other_designer": "They went to another designer",
+        "rarely_happens": "This rarely happens",
+        "other": "Other"
+      }
+    },
     "professional_tools": {
       "title": "Which tools do you currently use for residential projects?",
       "options": {
@@ -439,21 +432,6 @@
         "whatsapp": "WhatsApp",
         "ai_assistants": "AI assistants",
         "other": "Other"
-      }
-    },
-    "professional_software_spend": {
-      "title": "Approximately how much does your business spend on software subscriptions and licences annually?",
-      "options": {
-        "nothing": "Nothing",
-        "below_10k": "Below ₹10,000",
-        "10k_25k": "₹10,000 to below ₹25,000",
-        "25k_50k": "₹25,000 to below ₹50,000",
-        "50k_1l": "₹50,000 to below ₹1 lakh",
-        "1l_5l": "₹1 lakh to below ₹5 lakh",
-        "5l_plus": "₹5 lakh or more",
-        "paid_by_other": "My employer or another business pays",
-        "unsure": "Not sure",
-        "prefer_not_to_say": "Prefer not to say"
       }
     },
     "professional_downstream_involvement": {
@@ -505,18 +483,6 @@
         "unsure": "Not sure"
       }
     },
-    "contractor_business_structure": {
-      "title": "How do you primarily operate your construction business?",
-      "options": {
-        "mestri": "Independent mestri / individual contractor",
-        "proprietorship": "Proprietorship",
-        "partnership": "Partnership",
-        "company": "LLP or private limited company",
-        "employee": "Employee of a construction company",
-        "other": "Other",
-        "prefer_not_to_say": "Not sure / prefer not to say"
-      }
-    },
     "contractor_service_models": {
       "title": "What types of construction work do you undertake?",
       "options": {
@@ -534,14 +500,13 @@
       "title": "What is the typical total construction budget of the residential projects you work on, excluding land?",
       "hint": "The customer's whole project budget, not only your own contract value.",
       "options": {
-        "below_5l": "Below ₹5 lakh",
-        "5l_10l": "₹5 lakh to below ₹10 lakh",
-        "10l_25l": "₹10 lakh to below ₹25 lakh",
-        "25l_50l": "₹25 lakh to below ₹50 lakh",
+        "below_10l": "Below ₹10 lakh",
+        "10l_20l": "₹10 lakh to below ₹20 lakh",
+        "20l_30l": "₹20 lakh to below ₹30 lakh",
+        "30l_50l": "₹30 lakh to below ₹50 lakh",
         "50l_75l": "₹50 lakh to below ₹75 lakh",
         "75l_1cr": "₹75 lakh to below ₹1 crore",
-        "1cr_2cr": "₹1 crore to below ₹2 crore",
-        "2cr_plus": "₹2 crore or more",
+        "1cr_plus": "₹1 crore or more",
         "varies": "Varies considerably",
         "unsure": "Not sure"
       }
@@ -558,6 +523,19 @@
         "online_search": "Google or website",
         "social_media": "Social media",
         "marketplaces": "Online marketplaces",
+        "other": "Other"
+      }
+    },
+    "contractor_selection_reason": {
+      "title": "Why do customers usually choose you over other contractors?",
+      "options": {
+        "past_work": "Houses I have built",
+        "referrals": "Referrals from past customers",
+        "known_locally": "Known locally",
+        "lower_price": "Lower price",
+        "clear_estimate": "Clear written estimate",
+        "quick_start": "Can start soon",
+        "professional_recommendation": "An architect or engineer recommends me",
         "other": "Other"
       }
     },
@@ -598,16 +576,13 @@
         "other": "Other"
       }
     },
-    "contractor_material_purchaser": {
-      "title": "In most of your projects, who purchases construction materials?",
+    "contractor_quote_overrun": {
+      "title": "How often does a project's final cost go above your quotation?",
       "options": {
-        "homeowner": "The homeowner",
-        "my_business": "My business",
-        "subcontractors": "Specialist subcontractors",
-        "professional": "A project manager or engineer",
-        "shared": "Shared between the homeowner and my business",
-        "varies": "Varies considerably",
-        "other": "Other"
+        "rarely": "Rarely",
+        "sometimes": "Sometimes",
+        "often": "Often",
+        "almost_always": "Almost always"
       }
     },
     "contractor_payment_arrangements": {
@@ -792,14 +767,14 @@
         "prefer_not_to_say": "Prefer not to say"
       }
     },
-    "supplier_delivery_model": {
-      "title": "How are materials usually transported to residential construction sites?",
+    "supplier_contractor_loyalty": {
+      "title": "Why do contractors keep buying from the same dealer?",
       "options": {
-        "own_vehicles": "Our own delivery vehicles",
-        "our_transporters": "Transporters arranged by us",
-        "customer_transporters": "Transporters arranged by customers",
-        "customer_collects": "Customers collect the materials themselves",
-        "combination": "Combination of these",
+        "credit": "Materials on credit",
+        "price": "Price",
+        "fast_delivery": "Fast delivery",
+        "relationship": "A long relationship",
+        "brand_range": "The brands we stock",
         "other": "Other"
       }
     },

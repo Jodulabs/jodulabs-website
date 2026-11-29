@@ -72,7 +72,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--chosen)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Location, privacy, follow-on links and the survey list. */
 .sub{font-size:19px;color:var(--muted);margin:-6px 0 16px}
-.field-msg{font-size:15px;color:var(--ink);min-height:22px;margin:6px 0 0}
 .privacy{font-size:15px;color:var(--muted);margin:18px 0 0}
 .privacy a,a.more{color:var(--label);font-weight:600}
 .actions{display:grid;gap:10px;margin-top:22px}

@@ -30,7 +30,7 @@ export type Definition = {
   contact: { wants: string[]; fields: ContactField[]; privacy_notice?: string };
 };
 export type Page = { path: string; draftKey: string; completionActions: boolean };
-type Location = { state?: string; town?: string; pin?: string };
+type Location = { state?: string; town?: string };
 type Answer = string | string[] | Record<string, string>;
 type Contact = { wants: string[] } & Record<ContactField, string>;
 type Locale = Record<string, unknown>;
@@ -50,7 +50,6 @@ const SUBMIT_TIMEOUT_MS = 20000;
 const OTHER = "other";
 const MAX_TEXT = 2000;
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
-const PIN = /^[1-9][0-9]{5}$/;
 // The API's own checks, so a contact it would refuse can be fixed here instead of failing on submit.
 const PHONE = /^[0-9+()\-\s]{6,30}$/;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -203,12 +202,10 @@ function prune(): void {
   }
 }
 
-const pinOk = (pin: string | undefined) => !pin?.trim() || PIN.test(pin.trim());
-
 function answered(id: string): boolean {
   const q = def.questions[id];
   const v = state.a[id];
-  if (q.type === "location") return !!(v as Location | undefined)?.state && pinOk((v as Location).pin);
+  if (q.type === "location") return !!(v as Location | undefined)?.state;
   if (q.optional) return true;
   if (q.type === "single") return typeof v === "string";
   if (q.type === "multi") return Array.isArray(v) && v.length > 0;
@@ -363,10 +360,9 @@ function render(): void {
     state.a[otherKey(id)] = (event.target as HTMLInputElement).value;
     saveDraft();
   });
-  main.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-loc]").forEach(field => {
-    field.addEventListener("input", () => setLocation(id, field.dataset.loc as keyof Location, field.value));
-    field.addEventListener("change", () => showPinProblem(id));
-  });
+  main.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-loc]").forEach(field =>
+    field.addEventListener("input", () => setLocation(id, field.dataset.loc as keyof Location, field.value)),
+  );
 }
 
 function locationFields(id: string, q: Question): string {
@@ -379,22 +375,13 @@ function locationFields(id: string, q: Question): string {
       .map(code => `<option value="${code}"${v.state === code ? " selected" : ""}>${esc(name(code))}</option>`)
       .join("")}</select>
     <label class="f" for="l-town">${t("questions", id, "fields", "town")} (${t("ui", "optional")})</label>
-    <input type="text" id="l-town" data-loc="town" maxlength="100" autocomplete="off" value="${esc(v.town || "")}">
-    <label class="f" for="l-pin">${t("questions", id, "fields", "pin")} (${t("ui", "optional")})</label>
-    <input type="text" id="l-pin" data-loc="pin" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="l-pin-msg" value="${esc(v.pin || "")}">
-    <p class="field-msg" id="l-pin-msg" role="status"></p>`;
+    <input type="text" id="l-town" data-loc="town" maxlength="100" autocomplete="off" value="${esc(v.town || "")}">`;
 }
 
 function setLocation(id: string, key: keyof Location, value: string): void {
   state.a[id] = { ...((state.a[id] as Location) || {}), [key]: value } as Record<string, string>;
   saveDraft();
   $<HTMLButtonElement>("#next").disabled = !answered(id);
-  if (pinOk((state.a[id] as Location).pin)) $("#l-pin-msg").textContent = "";
-}
-
-/** Shown once the PIN field is left, not while the digits are still being typed. */
-function showPinProblem(id: string): void {
-  $("#l-pin-msg").textContent = pinOk((state.a[id] as Location | undefined)?.pin) ? "" : text("ui", "pinInvalid");
 }
 
 function saveText(id: string): void {
@@ -519,7 +506,7 @@ function shownAnswers(): Record<string, Answer> {
     } else if (def.questions[key]?.type === "location") {
       const loc = value as Location;
       out[key] = Object.fromEntries(
-        (["state", "town", "pin"] as const).map(k => [k, (loc[k] || "").trim()]).filter(([, part]) => part),
+        (["state", "town"] as const).map(k => [k, (loc[k] || "").trim()]).filter(([, part]) => part),
       );
     } else out[key] = value;
   }
