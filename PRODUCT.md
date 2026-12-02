@@ -121,7 +121,7 @@ editing. Native mobile Houses is outside this web change.
 
 Existing availability baseline: 2026-08-13, retained without claiming a new release.
 
-- Browser: app.jodulabs.com is the existing account-based product entry point.
+- Browser: jodu.io is the existing account-based product entry point.
   Do not promise unrestricted/free signup or new production features without
   verification.
 - Android: existing Google Play link is
