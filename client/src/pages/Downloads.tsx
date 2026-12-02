@@ -30,7 +30,7 @@ export default function Downloads() {
             Downloads
           </a>
           <a href="/company/about">About</a>
-          <a href="mailto:contact@jodulabs.com">
+          <a href="mailto:support@jodu.io">
             Contact <ArrowUpRight size={13} />
           </a>
         </nav>
@@ -216,7 +216,7 @@ export default function Downloads() {
               <Check size={16} />
               <p>
                 For access questions or early testing, contact Jodu Labs or email
-                contact@jodulabs.com.
+                support@jodu.io.
               </p>
             </div>
           </div>

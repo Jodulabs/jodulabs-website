@@ -9,7 +9,7 @@ release. Older release and showcase evidence remains dated below.
 
 ## Names and positioning
 
-- **Jodu Labs** is the company, based in India. Contact: contact@jodulabs.com.
+- **Jodu Labs** is the company, based in India. Contact: support@jodu.io.
   Registered as Jodulabs (OPC) Private Limited, CIN U62011KA2025OPC213343,
   Honavar, Uttara Kannada, Karnataka. Publish the town only, never the street
   address. Member of NVIDIA Inception (not an investment or endorsement).
@@ -121,7 +121,7 @@ editing. Native mobile Houses is outside this web change.
 
 Existing availability baseline: 2026-08-13, retained without claiming a new release.
 
-- Browser: app.jodulabs.com is the existing account-based product entry point.
+- Browser: jodu.io is the existing account-based product entry point.
   Do not promise unrestricted/free signup or new production features without
   verification.
 - Android: existing Google Play link is
