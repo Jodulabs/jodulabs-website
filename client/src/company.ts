@@ -5,7 +5,7 @@ export const company = {
   legalName: "Jodulabs (OPC) Private Limited",
   cin: "U62011KA2025OPC213343",
   location: "Honavar, Uttara Kannada, Karnataka",
-  email: "contact@jodulabs.com",
+  email: "support@jodu.io",
 };
 export const privacyUrl = "https://jodu.io/privacy";
 

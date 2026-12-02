@@ -9,7 +9,7 @@ release. Older release and showcase evidence remains dated below.
 
 ## Names and positioning
 
-- **Jodu Labs** is the company, based in India. Contact: contact@jodulabs.com.
+- **Jodu Labs** is the company, based in India. Contact: support@jodu.io.
   Registered as Jodulabs (OPC) Private Limited, CIN U62011KA2025OPC213343,
   Honavar, Uttara Kannada, Karnataka. Publish the town only, never the street
   address. Member of NVIDIA Inception (not an investment or endorsement).
