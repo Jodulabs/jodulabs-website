@@ -12,8 +12,8 @@ export default function SiteFooter() {
         <p>Rehearsing real construction in software.</p>
       </div>
       <nav className="footer-links" aria-label="Footer">
-        <a href="/company/#thesis">Design change</a>
-        <a href="/company/about#technical-note">Technical note</a>
+        <a href="/company/#thesis">Thesis</a>
+        <a href="/company/#architecture">Architecture</a>
         <a href="/company/downloads">Platform status</a>
         <a href="/company/about">About</a>
         <a href="https://help.jodu.io/">Guides</a>

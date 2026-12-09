@@ -1,6 +1,6 @@
 /* Design philosophy: Plain record — factual company summary, people and corporate details for visitors checking Jodu Labs directly at /company/about. */
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import JoduMark from "../components/brand/JoduMark";
 import PersonCard from "../components/PersonCard";
 import SiteFooter from "../components/SiteFooter";
@@ -13,9 +13,6 @@ export default function About() {
 
   useEffect(() => {
     document.title = "About | Jodu Labs";
-    document
-      .getElementById(window.location.hash.slice(1))
-      ?.scrollIntoView({ behavior: "instant" });
   }, []);
 
   return (
@@ -35,8 +32,9 @@ export default function About() {
           aria-label="Primary"
           onClick={() => setMenuOpen(false)}
         >
-          <a href="/company/#thesis">Design change</a>
-          <a href="/company/#showcase">Gable House</a>
+          <a href="/company/#thesis">Thesis</a>
+          <a href="/company/#architecture">Architecture</a>
+          <a href="/company/#stage">Horizon &amp; stage</a>
           <a href="/company/downloads">Platform status</a>
           <a className="is-active" href="/company/about">
             About
@@ -64,8 +62,12 @@ export default function About() {
           About Jodu Labs
         </h1>
         <p className="about-intro">
-          We build software for planning individual homes in India. Our team is
-          based in Honavar, Karnataka.
+          Jodu Labs is an Indian software company building AI-first tools to
+          rehearse real, buildable construction in software before work starts on
+          site — starting with individual residential homes in India.{" "}
+          <a className="text-link" href="/company/#thesis">
+            Read the full company thesis <ArrowRight size={14} aria-hidden="true" />
+          </a>
         </p>
 
         <div className="about-grid">
@@ -112,26 +114,6 @@ export default function About() {
             </div>
           </section>
         </div>
-        <section
-          id="technical-note"
-          className="technical-note"
-          aria-labelledby="technical-heading"
-        >
-          <p className="eyebrow">Technical note</p>
-          <h2 id="technical-heading">What happens to a suggestion?</h2>
-          <p>
-            Jodu’s AI can propose a layout or a change to the brief. A geometry
-            engine checks the proposal against the house’s dimensions and
-            constraints. Nothing changes until a person accepts it.
-          </p>
-          <p>
-            Phone and web share the same building record. Drawings, measured
-            quantities and revisions refer to that record, so the team can see
-            what changed between versions. Today the work stops before
-            construction begins. The longer-term aim is to carry that same
-            record into more building types and later stages of construction.
-          </p>
-        </section>
       </main>
 
       <SiteFooter />

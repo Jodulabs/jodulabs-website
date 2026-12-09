@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
+  Check,
   Globe2,
   Menu,
   Monitor,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 import JoduMark from "../components/brand/JoduMark";
 import SiteFooter from "../components/SiteFooter";
+import { company } from "../company";
 
 const appUrl = "https://jodu.io/";
 const playUrl =
@@ -39,8 +41,9 @@ export default function Downloads() {
           aria-label="Primary"
           onClick={() => setMenuOpen(false)}
         >
-          <a href="/company/#thesis">Design change</a>
-          <a href="/company/#showcase">Gable House</a>
+          <a href="/company/#thesis">Thesis</a>
+          <a href="/company/#architecture">Architecture</a>
+          <a href="/company/#stage">Horizon &amp; stage</a>
           <a className="is-active" href="/company/downloads">
             Platform status
           </a>
@@ -73,8 +76,9 @@ export default function Downloads() {
             </h1>
           </div>
           <p>
-            Use the same Jodu account on the web and Android to work on the same
-            house. The desktop app is not available yet.
+            Jodu runs across a live browser workspace, a connected Android app on
+            Google Play and a packaged desktop runtime in preparation — thin
+            surfaces over the same shared geometry and building-model core.
           </p>
         </div>
 
@@ -90,10 +94,12 @@ export default function Downloads() {
                   Early live beta
                 </strong>
               </div>
-              <h2>Draw and refine a house.</h2>
+              <h2>AI Builder, space sketch &amp; precision Plans.</h2>
               <p>
-                Set out rooms, edit precise dimensions, produce drawings and
-                quantities, and issue a revision for review.
+                Work through the AI-led Builder, arrange spaces in the shared
+                Sketch editor, refine exact construction details in the 2D/3D
+                Plans workspace, derive drawing sheets, schedules and Indian-unit
+                quantities, and issue or approve frozen house revisions.
               </p>
               <div className="platform-actions">
                 <a
@@ -123,11 +129,15 @@ export default function Downloads() {
                   Live beta on Google Play
                 </strong>
               </div>
-              <h2>Review the house on your phone.</h2>
+              <h2>Primary intent, 3D walkthroughs &amp; house decisions on phone.</h2>
               <p>
-                Shape the brief, sketch rooms, walk through the house in 3D and
-                approve design changes. Guests can view shared presentations
-                without an account.
+                Phone is a first-class Jodu surface built on Flutter, native
+                Rust FFI and Filament 3D. Sign in to open your Houses collection,
+                step through the AI-led Builder in build order (site, brief,
+                spaces, exterior and finishes), walk through the 3D house on its
+                site, and issue, compare or approve frozen revisions. Shared
+                live walkthroughs and presentation links also open for guests.
+                Precision Plans modelling stays on web and desktop.
               </p>
               <div className="platform-actions">
                 <a
@@ -137,11 +147,11 @@ export default function Downloads() {
                   rel="noreferrer"
                   data-testid="android-download-link"
                 >
-                  <Smartphone size={16} aria-hidden="true" /> Open on Google
-                  Play <ArrowUpRight size={15} aria-hidden="true" />
+                  <Smartphone size={16} aria-hidden="true" /> Open on Google Play{" "}
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
                 <span className="platform-note">
-                  Sign in to work on your own house.
+                  Connected account-based app (signed-in Jodu account required).
                 </span>
               </div>
             </div>
@@ -156,14 +166,76 @@ export default function Downloads() {
                 <span>Desktop runtime</span>
                 <strong className="status-pill">In preparation</strong>
               </div>
-              <h2>Desktop app in development.</h2>
+              <h2>A packaged local workspace for detailed authoring.</h2>
               <p>
-                No public installer is available. For precision drawing, use the
-                browser workspace.
+                A Tauri v2 desktop shell around the full workspace with a
+                packaged Python sidecar and local SQLite storage under account
+                handoff. Public installers are not released yet, so no download
+                links or public version numbers are published here.
               </p>
+              <div className="installer-placeholder-grid">
+                <div className="installer-placeholder">
+                  <strong>Windows &amp; Linux</strong>
+                  <span>Packaging in preparation · no public installer yet</span>
+                </div>
+                <div className="installer-placeholder">
+                  <strong>macOS</strong>
+                  <span>Held until public desktop release</span>
+                </div>
+              </div>
+              <span className="platform-note">
+                Official installers will appear here only when ready for public
+                release.
+              </span>
             </div>
           </article>
         </div>
+
+        <section className="download-notes">
+          <div>
+            <p className="eyebrow">Release discipline</p>
+            <h2>
+              Plain status,
+              <br />
+              <em>no vapourware.</em>
+            </h2>
+          </div>
+          <ul className="download-note-list" role="list">
+            <li>
+              <Check size={16} aria-hidden="true" />
+              <p>
+                Both the browser workspace and Android app require a signed-in
+                Jodu account and connect to the same house projects.
+              </p>
+            </li>
+            <li>
+              <Check size={16} aria-hidden="true" />
+              <p>
+                Today’s live beta focuses on pre-site planning, AI-guided design,
+                connected documents, measured quantities and frozen revision
+                approvals for individual Indian residential homes.
+              </p>
+            </li>
+            <li>
+              <Check size={16} aria-hidden="true" />
+              <p>
+                Desktop builds remain internal until packaging and cloud-lease
+                handoff pass public release checks.
+              </p>
+            </li>
+            <li>
+              <Check size={16} aria-hidden="true" />
+              <p>
+                For beta walkthroughs, domain collaboration, engineering roles or
+                investor inquiries, write to{" "}
+                <a className="direct-mail" href={`mailto:${company.email}`}>
+                  {company.email}
+                </a>
+                .
+              </p>
+            </li>
+          </ul>
+        </section>
       </main>
 
       <SiteFooter />

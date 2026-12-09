@@ -10,6 +10,8 @@
   --clay: #3b5e4d;
   --accent-warm: #9e4f31;
   --white: #fff;
+  --sy: 116px;
+  --frame-line: #23372e1f;
 }
 
 * {
@@ -225,6 +227,385 @@ p {
   font-weight: 500;
   color: var(--ink);
 }
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+/* Hero & 3D Output Proof */
+.showcase-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  column-gap: 64px;
+  align-items: end;
+  padding-top: 64px;
+}
+.hero-heading h1 {
+  font-family: "Source Serif 4", serif;
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  margin-bottom: 36px;
+}
+.hero-heading h1:focus {
+  outline: none;
+}
+.hero-heading h1 span {
+  color: #5d7263;
+  font-style: italic;
+  font-weight: 400;
+}
+.hero-intro {
+  padding-bottom: 38px;
+  max-width: 470px;
+  justify-self: end;
+}
+.hero-intro p {
+  font-size: 16.5px;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+.hero-model {
+  grid-column: 1 / -1;
+  position: relative;
+  background: #e6e8df;
+  min-width: 0;
+  aspect-ratio: 2.12;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--frame-line);
+}
+.hero-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.explore-button {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px #23372e14;
+  transition: background 0.18s, color 0.18s;
+}
+.explore-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.house-label {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  pointer-events: none;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink);
+  background: #f7f7f0eb;
+  border: 1px solid var(--line);
+  padding: 11px 15px;
+}
+.house-label .eyebrow {
+  margin: 0;
+  color: var(--ink);
+  font-size: 11px;
+}
+.house-interactive,
+.house-canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.house-canvas canvas {
+  display: block;
+  touch-action: none;
+}
+.model-status {
+  position: absolute;
+  top: 46%;
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  z-index: 2;
+}
+.model-controls {
+  position: absolute;
+  bottom: 18px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f7f7f0eb;
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.model-controls button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  width: 38px;
+  height: 38px;
+  font-size: 18px;
+}
+
+/* Shared editorial section framing */
+.section {
+  padding-top: var(--sy);
+}
+.thesis-section,
+.stage-section,
+.team-section {
+  padding-bottom: var(--sy);
+}
+.thesis-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: end;
+  padding-bottom: 48px;
+  margin-bottom: 52px;
+  border-bottom: 1px solid var(--line);
+}
+.thesis-header h2 {
+  margin-bottom: 0;
+}
+.thesis-lead {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.68;
+  justify-self: end;
+}
+
+/* Section 1: Thesis pillars */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+}
+.role {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.thesis-pillar {
+  padding-top: 6px;
+}
+.role-name {
+  font: 600 12px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin: 0 0 16px;
+}
+.role-line {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.role p:not(.role-line):not(.role-name) {
+  margin-bottom: 0;
+  font-size: 15.5px;
+}
+
+/* Section 2: System Architecture Blueprint (dark architectural sheet) */
+.architecture-section {
+  background: #20332a;
+  color: var(--paper);
+  padding: var(--sy) 0;
+}
+.architecture-section .eyebrow {
+  color: #bcd794;
+}
+.architecture-section h2 em {
+  color: #b7c9bb;
+}
+.architecture-header {
+  border-bottom-color: rgba(247, 247, 240, 0.16);
+}
+.architecture-section .thesis-lead {
+  color: #ced8cc;
+}
+.blueprint-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.blueprint-stage {
+  border: 1px solid rgba(247, 247, 240, 0.18);
+  background: rgba(247, 247, 240, 0.04);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.blueprint-step {
+  font: 600 11px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #bcd794;
+  margin-bottom: 16px;
+}
+.blueprint-stage h3 {
+  color: #fff;
+  font-size: 23px;
+  margin-bottom: 14px;
+}
+.blueprint-stage p {
+  color: #ced8cc;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+.blueprint-stage .blueprint-rule {
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(247, 247, 240, 0.2);
+  font-size: 13.5px;
+  color: #e6ecdf;
+}
+.stack-ledger {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(247, 247, 240, 0.16);
+  display: grid;
+  grid-template-columns: minmax(200px, 0.8fr) 2.4fr;
+  gap: 40px;
+}
+.stack-ledger-title {
+  font: 600 12px/1.6 "IBM Plex Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #bcd794;
+  margin: 4px 0 0;
+}
+.stack-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 44px;
+}
+.stack-grid li {
+  display: grid;
+  gap: 6px;
+}
+.stack-grid strong {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+}
+.stack-grid span {
+  font-size: 14.5px;
+  color: #c5d0c3;
+  line-height: 1.55;
+}
+
+/* Section 3: Horizon & Stage Honesty Ledger */
+.stage-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.stage-card {
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+}
+.stage-card-live {
+  background: var(--paper);
+  border-color: var(--ink);
+}
+.stage-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.stage-meta {
+  font: 500 11px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stage-card h3 {
+  font-size: clamp(23px, 2.2vw, 29px);
+  margin-bottom: 14px;
+}
+.stage-card > p {
+  font-size: 15.5px;
+  margin-bottom: 22px;
+}
+.stage-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.stage-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.stage-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-warm);
+}
+.stage-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Section 4: Team & Company Facts */
+.team-section {
+  border-top: 1px solid var(--line);
+}
+.team-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.company-facts-card {
+  display: grid;
+  gap: 32px;
+}
+.company-fact-note {
+  font-size: 14.5px;
+  margin: 14px 0 0;
+  max-width: 42ch;
+}
 .company-record {
   padding-top: 28px;
   border-top: 1px solid var(--line);
@@ -250,12 +631,70 @@ p {
   color: var(--ink);
 }
 
+/* Section 5: Connect / Audiences */
+.connect-section {
+  background: #e4eadb;
+  padding: var(--sy) 0;
+  border-top: 1px solid var(--line);
+}
+.connect-section .thesis-header {
+  border-bottom-color: #c2ceb7;
+}
+.connect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.connect-card {
+  background: var(--paper);
+  border: 1px solid #c5d0bb;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.connect-card h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+.connect-card p {
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+.connect-card .text-link {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  justify-content: space-between;
+}
+.connect-bar {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid #c2ceb7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.connect-bar p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
 .direct-mail {
   font-family: "IBM Plex Mono", monospace;
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.connect-bar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* Footer */
 .site-footer {
   display: flex;
@@ -552,6 +991,9 @@ p {
 
 /* Responsive layouts */
 @media (max-width: 1024px) {
+  :root {
+    --sy: 88px;
+  }
   .container,
   .about-main,
   .utility-page .site-footer {
@@ -564,6 +1006,39 @@ p {
   .desktop-nav {
     gap: 16px;
   }
+  .showcase-hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .hero-heading h1 {
+    margin-bottom: 20px;
+  }
+  .hero-intro {
+    justify-self: start;
+    max-width: 60ch;
+    padding-bottom: 32px;
+  }
+  .hero-model {
+    aspect-ratio: 1.85;
+  }
+  .thesis-header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 36px;
+    margin-bottom: 40px;
+  }
+  .thesis-lead {
+    justify-self: start;
+  }
+  .role-grid,
+  .blueprint-flow,
+  .connect-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .stack-ledger,
+  .stage-ledger,
+  .team-layout,
   .downloads-header,
   .download-notes {
     grid-template-columns: 1fr;
@@ -581,6 +1056,9 @@ p {
 }
 
 @media (max-width: 700px) {
+  :root {
+    --sy: 68px;
+  }
   html {
     scroll-padding-top: 76px;
   }
@@ -616,7 +1094,54 @@ p {
   .desktop-nav.is-open {
     display: flex;
   }
-  .about-card {
+  .showcase-hero {
+    padding-top: 36px;
+  }
+  .hero-heading h1 {
+    font-size: 38px;
+  }
+  .hero-intro .hero-actions,
+  .connect-bar-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .hero-model {
+    aspect-ratio: auto;
+    height: 290px;
+  }
+  .hero-poster {
+    object-fit: contain;
+    object-position: center;
+  }
+  .house-label {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+  .explore-button {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .model-controls {
+    font-size: 11px;
+    right: 10px;
+    left: 10px;
+    justify-content: space-between;
+  }
+  .stack-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .stage-card,
+  .about-card,
+  .connect-card,
+  .blueprint-stage {
     padding: 22px;
   }
   .person {
@@ -669,478 +1194,4 @@ p {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* Company homepage */
-.company-nav,
-.company-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
-}
-
-.company-nav {
-  min-height: 84px;
-}
-
-.company-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.company-link:hover,
-.company-footer a:hover {
-  color: var(--accent-warm);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.company-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(28px, 4.5vw, 72px);
-  padding-block: clamp(38px, 5.5vw, 86px) clamp(56px, 6.4vw, 100px);
-}
-
-.company-hero h1 {
-  margin: 0 0 22px;
-  font-family: "Source Serif 4", serif;
-  font-size: clamp(44px, 5.4vw, 85px);
-  line-height: 0.98;
-  letter-spacing: -0.046em;
-}
-
-.company-hero h1 em {
-  display: block;
-  color: var(--clay);
-  font-weight: 400;
-}
-
-.company-intro {
-  max-width: 35ch;
-  margin: 0;
-  font-size: clamp(17px, 1.6vw, 21px);
-  line-height: 1.5;
-}
-
-.company-house {
-  min-width: 0;
-  margin: 0;
-}
-
-.company-house-stage {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background: var(--paper-deep);
-}
-
-.company-house-poster {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% center;
-}
-
-.company-house-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 16px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.company-house-caption strong,
-.company-team strong {
-  display: block;
-  font-weight: 600;
-}
-
-.company-house-caption span,
-.company-team span {
-  color: var(--muted);
-}
-
-.house-canvas {
-  position: absolute;
-  inset: 0;
-  visibility: hidden;
-}
-
-.house-canvas.is-ready {
-  visibility: visible;
-}
-
-.house-canvas canvas {
-  display: block;
-  touch-action: none;
-}
-
-.model-status,
-.model-controls {
-  position: absolute;
-  inset: auto 12px 12px;
-  width: fit-content;
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 13px;
-}
-
-.model-status {
-  padding: 8px 12px;
-}
-
-.model-controls {
-  display: flex;
-  align-items: center;
-  inset: 12px 12px auto auto;
-  gap: 2px;
-  padding-inline-start: 10px;
-}
-
-.model-controls button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: transparent;
-}
-
-.model-controls button:hover {
-  background: var(--paper-deep);
-}
-
-.company-thesis {
-  background: #20332a;
-  color: var(--paper);
-  padding-block: clamp(64px, 8vw, 120px);
-}
-
-.company-statements,
-.company-team {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.company-statements {
-  display: grid;
-  gap: clamp(44px, 6vw, 88px);
-  width: min(100%, 65ch);
-  margin-inline: auto;
-}
-
-.company-statements h2,
-.company-people h2 {
-  margin-bottom: 12px;
-  font-size: clamp(32px, 4.2vw, 55px);
-}
-
-.company-statements p {
-  max-width: 60ch;
-  margin: 0;
-  color: #dce5d9;
-  font-size: clamp(17px, 1.5vw, 20px);
-  line-height: 1.6;
-}
-
-.company-people {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(32px, 4.5vw, 72px);
-  padding-block: clamp(54px, 7vw, 105px);
-}
-
-.company-people h2 {
-  margin-bottom: 24px;
-}
-
-.company-team {
-  display: grid;
-  gap: 16px;
-}
-
-.company-team li {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.company-team img {
-  width: 56px;
-  height: 56px;
-  object-fit: cover;
-}
-
-.company-team span {
-  font-size: 14px;
-}
-
-.company-contact {
-  font-size: 17px;
-}
-
-.company-contact p {
-  margin-bottom: 10px;
-}
-
-.company-contact a {
-  display: inline-block;
-  font-family: "Source Serif 4", serif;
-  font-size: clamp(32px, 4vw, 52px);
-  line-height: 1.2;
-  letter-spacing: -0.035em;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
-}
-
-.company-contact a:hover {
-  color: var(--accent-warm);
-}
-
-.company-footer {
-  flex-wrap: wrap;
-  padding-block: 16px 28px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.company-footer p {
-  margin: 0;
-}
-
-.company-footer nav {
-  display: flex;
-  gap: 6px 20px;
-  flex-wrap: wrap;
-}
-
-.company-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-
-@media (max-width: 760px) {
-  .company-nav {
-    min-height: 68px;
-  }
-
-  .company-hero,
-  .company-people {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .company-hero {
-    padding-top: 30px;
-  }
-
-  .company-hero .eyebrow {
-    margin-bottom: 12px;
-  }
-
-  .company-hero h1 {
-    margin-bottom: 16px;
-    font-size: clamp(39px, 8.5vw, 62px);
-  }
-}
-
-@media (max-width: 400px) {
-  .company-house-caption {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0;
-  }
-}
-
-/* Architectural change study */
-.company-page {
-  --sheet: #f3f2e9;
-  --revision: #984727;
-}
-.company-nav {
-  border-bottom: 1px solid var(--line);
-}
-.company-hero {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  align-items: end;
-}
-.company-hero h1 {
-  margin: 0;
-  max-width: 15ch;
-}
-.hero-summary {
-  padding-bottom: 0.2rem;
-}
-.study-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 44px;
-  margin-top: 18px;
-  padding: 9px 17px;
-  color: var(--paper);
-  background: var(--ink);
-  font-size: 15px;
-  font-weight: 500;
-}
-.study-cta:hover {
-  background: var(--clay);
-}
-.change-study,
-.house-proof {
-  padding-bottom: clamp(46px, 6vw, 86px);
-}
-.study-label,
-.study-plate figcaption,
-.study-notes strong {
-  font:
-    500 12px/1.4 "IBM Plex Mono",
-    monospace;
-  letter-spacing: 0.065em;
-  text-transform: uppercase;
-}
-.study-label,
-.study-plate figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 1ch;
-  align-items: baseline;
-}
-.study-label {
-  border-top: 1px solid var(--ink);
-  padding-top: 12px;
-}
-.study-label span + span,
-.study-plate figcaption span + span {
-  color: var(--muted);
-}
-.study-heading,
-.house-heading {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 24px;
-  margin: 28px 0 22px;
-}
-.study-heading h2,
-.house-heading h2 {
-  margin: 0;
-  font-size: clamp(32px, 3.8vw, 56px);
-}
-.study-heading p,
-.house-heading p {
-  margin: 0;
-  max-width: 46ch;
-  font-size: clamp(16px, 1.5vw, 19px);
-}
-.study-drawings {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.study-plate {
-  min-width: 0;
-  margin: 0;
-  padding: clamp(12px, 1.9vw, 24px);
-  background-color: var(--sheet);
-  background-image:
-    linear-gradient(#566b5310 1px, transparent 1px),
-    linear-gradient(90deg, #566b5310 1px, transparent 1px);
-  background-size: 18px 18px;
-  border: 1px solid var(--line);
-}
-.study-plate svg {
-  display: block;
-  width: 100%;
-  max-height: 260px;
-}
-.study-notes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 22px;
-}
-.study-notes strong {
-  color: var(--clay);
-}
-.study-notes p {
-  margin: 5px 0 0;
-  max-width: 40ch;
-  line-height: 1.5;
-}
-.study-caption {
-  margin: 12px 0 0;
-  font-size: 13px;
-}
-.house-qa {
-  margin-top: 26px;
-  padding-left: 18px;
-  border-left: 2px solid var(--clay);
-}
-.house-qa dl { margin: 8px 0; }
-.house-qa dt { font-weight: 600; }
-.house-qa dd { margin: 4px 0 0; }
-.house-proof .company-house-stage {
-  aspect-ratio: 1321/623;
-}
-.house-proof .company-house-poster {
-  object-fit: contain;
-}
-.company-people {
-  border-top: 1px solid var(--line);
-}
-@media (max-width: 760px) {
-  .company-hero,
-  .study-heading,
-  .house-heading,
-  .study-drawings,
-  .study-notes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .study-heading,
-  .house-heading {
-    gap: 12px;
-  }
-  .study-notes {
-    gap: 12px;
-  }
-  .company-hero {
-    gap: 16px;
-  }
-  .study-drawings {
-    gap: 10px;
-  }
-  .house-proof .company-house-stage {
-    aspect-ratio: 1.65;
-  }
-}
-.technical-note {
-  border-top: 1px solid var(--line);
-  margin-top: 40px;
-  padding-top: 32px;
-}
-.technical-note h2 {
-  font-size: clamp(30px, 3.4vw, 46px);
-}
-.technical-note p:not(.eyebrow) {
-  max-width: 70ch;
 }
