@@ -13,7 +13,11 @@ export default function Home() {
     <div className="jc-page">
       <PreviewHeader current="company" />
       <main id="main-content" tabIndex={-1}>
-        <section className="jf-wrap jc-hero" aria-labelledby="home-heading">
+        <section
+          className="jf-wrap jc-hero"
+          id="thesis"
+          aria-labelledby="home-heading"
+        >
           <h1 id="home-heading">We build software for planning homes.</h1>
           <div className="jc-intro">
             <p>
@@ -26,30 +30,10 @@ export default function Home() {
               <a className="jc-button" href="/company/product">
                 Explore Jodu
               </a>
-              <a className="jc-link" href="#thesis">
+              <a className="jc-link" href="/company/about#founder-note">
                 Why we’re building it
               </a>
             </div>
-          </div>
-        </section>
-
-        <section
-          className="jf-wrap jc-purpose"
-          id="thesis"
-          aria-labelledby="purpose-heading"
-        >
-          <h2 id="purpose-heading">The decisions before construction</h2>
-          <div>
-            <p>
-              Before building starts, families have to make decisions about
-              layout, materials, and budget. A sketch can show where the rooms
-              go without showing how a change affects the work. We’re building
-              Jodu to help families and engineers see both while there’s still
-              time to change the plan.
-            </p>
-            <a className="jc-link" href="/company/about#founder-note">
-              Read the founder’s note
-            </a>
           </div>
         </section>
 

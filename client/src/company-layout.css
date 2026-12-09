@@ -67,7 +67,6 @@
 .jc-link:hover {
   color: #0b2c30;
 }
-.jc-purpose,
 .jc-product,
 .jc-team {
   display: grid;
@@ -75,21 +74,15 @@
   align-items: start;
   gap: 24px 52px;
 }
-.jc-purpose,
 .jc-team {
   border-top: 1px solid var(--jc-line);
   padding-block: 42px;
 }
-.jc-purpose h2,
 .jc-team h2,
 .jc-contact h2,
 .jc-note h2 {
   font-size: clamp(1.75rem, 3vw, 2.65rem);
 }
-.jc-purpose h2 {
-  max-width: 18ch;
-}
-.jc-purpose p,
 .jc-product p {
   margin: 0 0 12px;
   max-width: 53ch;
@@ -208,7 +201,6 @@
   .jc-about .about-main {
     width: calc(100% - 36px);
   }
-  .jc-purpose,
   .jc-product,
   .jc-team {
     grid-template-columns: 1fr;
@@ -225,7 +217,6 @@
   .jc-intro p {
     margin-block: 0 18px;
   }
-  .jc-purpose,
   .jc-team {
     padding-block: 29px;
   }
