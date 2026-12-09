@@ -1,146 +1,182 @@
-# Jodu Labs: company positioning & product ground truth for this website
+# Jodu: product knowledge for this website
 
-Register: plainspoken, technical, editorial Indian English. Built for investors,
-supporters, domain collaborators and prospective early team members visiting
-`jodu.io/company` (while early customers are approached and onboarded directly).
+Register: brand. Write in Indian English, with concrete housing language.
 
-**Positioning verified: 2026-12-09**, against the local product repository's
-current architecture and system documentation (`2026-12-07` baseline) and
-founder direction.
+**Positioning verified: 2026-10-20**, against the local product repository's
+canonical product context, feature ledgers and frontend entry points. This is
+source verification, not confirmation of production deployment or a new store
+release. Older release and showcase evidence remains dated below.
 
-## Names and company facts
+## Names and positioning
 
-- **Jodu Labs** is the company, based in India. Contact: `support@jodu.io`.
-  Registered as Jodulabs (OPC) Private Limited, CIN `U62011KA2025OPC213343`,
+- **Jodu Labs** is the company, based in India. Contact: support@jodu.io.
+  Registered as Jodulabs (OPC) Private Limited, CIN U62011KA2025OPC213343,
   Honavar, Uttara Kannada, Karnataka. Publish the town only, never the street
-  address, PAN or TAN. Member of NVIDIA Inception (membership, not an
-  investment or endorsement). Facts shown on the site live in
-  `client/src/company.ts`.
-- **Jodu** is the product and platform name; lowercase `jodu` in the wordmark.
+  address. Member of NVIDIA Inception (not an investment or endorsement).
+  Facts shown on the site live in `client/src/company.ts`.
+- **Jodu** is the public product name; lowercase `jodu` in the logo.
 - **Kalakar** is the internal repository name. Never put it in public copy,
-  metadata, URLs or alt text.
+  metadata or alt text.
 
-## Core positioning
+**Company positioning, confirmed by the founder on 2026-10-20:** Jodu Labs is
+building a platform for housing.
 
-- **Company thesis:** Make construction in India software-backed — rehearsing
-  real construction in software before work starts on site.
-- **Core principle (Buildable, not marketing outputs):** Jodu is not built to
-  produce glossy marketing renders or unbuildable dream-house visuals, and it is
-  not a clone of heavyweight Western BIM tools built for large commercial silos.
-  Every house in Jodu resolves to a single validated digital building model with
-  real dimensions, Indian materials and assemblies, physical integrity checks,
-  connected drawings, and measured quantities.
-- **AI-first over deterministic engineering truth:** Jodu is AI-first in how
-  people work, and deterministic in what becomes construction truth. People
-  express intent through the AI-led Builder (requirements, plot and space
-  sketches, reference PDFs/drawings, exterior and finish choices). Domain
-  specialists translate intent into checked proposals; **AI never owns geometry
-  or mutates the building silently**. Every proposal requires explicit human
-  acceptance before committing to the validated building model, and exact
-  manual editing remains available in the precision web/desktop workspace.
-- **Big horizon, grounded Step 1 (stage honesty):**
-  - *Vision:* Software-backed construction across building types (beyond
-    individual homes, such as multi-unit/apartments) and deeper across the
-    construction lifecycle.
-  - *Where Jodu stands today:* The vision leads the current product. Jodu is a
-    solo-built platform in **early live beta**, deliberately focused on Step 1:
-    the pre-site planning, design, documentation, estimation, and agreed-record
-    stage for individual Indian residential homes.
-  - *Explicit boundaries today:* No procurement, vendor marketplace, or site
-    execution tracking; no structural engineering calculations, MEP drawings,
-    municipal approval sign-off, or automatic CAD-to-BIM conversion.
+**Product category:** A platform for housing.
 
-## Primary audience of `jodu.io/company`
+**Experience:** Imagine, design and agree on a home.
 
-`jodu.io` is the live application and `help.jodu.io` hosts guides. This site
-(`jodu.io/company`) is the **company, thesis and proof page**, written primarily
-for three groups:
+Jodu brings homeowners, designers, civil engineers, contractors and reviewers
+around a house. The platform direction spans concepts, professional design,
+drawings and estimates, and shared decisions. The coordinated building model
+supports the design tools; modelling is no longer the product category or the
+company promise. Do not imply construction execution, procurement, payments,
+a contractor marketplace or site progress management are available.
 
-1. **Early engineers & co-builders** interested in joining Jodu to work on
-   geometry kernels, 2D/3D graphics, applied AI specialists, and cross-platform
-   construction software.
-2. **Construction & architecture collaborators** (civil engineers, architects,
-   designers, builders) who want to shape grounded software for Indian projects.
-3. **Investors & long-term supporters** backing foundational software for Indian
-   physical industries.
+Lead with the house, people and decisions. Explain detailed design and document
+capabilities as parts of that platform. AI helps explore options and answer
+questions; professional control and explicit acceptance remain central.
 
-## Current workflow & surfaces (verified Dec 2026)
+## People and their work
 
-### One workflow: Intent → Buildable Model → Agreed Record
+- **Homeowners:** communicate requirements, explore the design and leave
+  feedback. The developing concept experience lets them explore room layouts.
+  Homeowner concept exploration is distinct from construction-document authoring.
+- **House designers and civil engineers:** turn requirements into exact plans,
+  specify materials and finishes, and prepare coordinated documents and estimates.
+- **Contractors and builders:** understand the design and quantities. Estimating
+  supports editable rates, but do not imply all invited contractors can see or
+  change prices. Project access governs this.
+- **Reviewers and the wider house team:** the developing membership workflow
+  gives them issued revisions and notes, according to their access.
 
-Jodu leads a person through the building in **build order**, one active step at
-a time, rather than dropping them onto a blank CAD canvas. The validated
-building model is a digital building foundation — modelling is one activity
-among several (guided authoring, soft-contract revisions, cost/quantity
-visibility, open-decision tracking and professional handover):
+## Current demonstrated capabilities
 
-1. **Intent (AI-led Builder & Sketch):** Start from a plot (with site roads,
-   neighbours and setbacks) or from an existing PDF/image/CAD drawing reference
-   with human confirmation. Work with the AI Builder across Brief (including
-   multi-page reference reading, Vastu and explicit trade-off cards) and Spaces
-   (deterministic Rust floor-layout solver + AI co-pilot), and pick exterior
-   and finish directions.
-2. **Buildable Model:** Lower intent into one validated digital building model
-   covering walls, spaces, openings, stairs, preliminary structure schemes,
-   Indian masonry and plaster layers (laterite, stone, concrete block, fly-ash,
-   clay, brick, AAC), facade elements (chajjas, parapets, railings, jalis,
-   porches, pitched roofs) and room-by-room finishes with real tile geometry
-   and written allowances. Derive 3D site-contextual views, drawing sheets
-   (PDF, DXF/DWG, IFC4), schedules, and measured bills of quantities (BOQ) in
-   Indian units with editable rates.
-3. **Agreed Record (Soft Contract):** Bring the Lead designer, Assistants,
-   Homeowners, Contractors and Reviewers onto one house with role-scoped access
-   (including per-person price visibility). Issue frozen revisions (`R0`, `R1`…)
-   with model, quantity, and estimate diffs, contextual notes, LiveKit guided
-   walkthroughs, and named homeowner approvals.
+These are supported by existing product documentation and prior captures, not
+new live-production verification during this positioning update.
 
-### Surfaces
+- Set a plot and setbacks; draw walls and rooms, place doors, windows and
+  stairs, and work with dimensions and precision editing tools.
+- Support Indian G+1/G+2 professional house design. Masonry includes laterite,
+  stone, concrete block, fly-ash, clay and AAC; do not assume every house is brick.
+- Specify materials, finishes, parapets, railings, chajjas, compound walls,
+  jalis, sun-fins, porches and pitched roofs.
+- Review the house in 3D and explore rooms. This is a coordination view, not
+  a claim of photorealistic rendering.
+- Derive door, window, room, wall, stair, finish, envelope and fixture schedules.
+- Produce measured quantities and a priced bill of quantities (BOQ), with
+  editable rates, visible assumptions and Indian purchase units such as bags
+  and brass. An estimate is not a contractor quotation or agreed contract cost.
+- Compose drawing sets with plans, sections, elevations and schedules; export
+  PDFs. Output-readiness checks still apply: do not promise automatic approval,
+  professional certification or that every project can export without fixes.
+- Exchange drawings through DXF (DWG uses a server converter), quantities through
+  CSV, and 3D through GLB / IFC. Do not promise every schedule has a standalone
+  CSV download. IFC output is documented in the product's feature ledger.
+- Attach an existing DWG/DXF as a reference for user-confirmed wall tracing.
+  This is not automatic drawing recognition or CAD conversion.
+- Share a client presentation link. A viewer captures a view, marks a point and
+  leaves a note. The point belongs to that snapshot, not persistent 3D geometry.
+  Comments do not automatically edit the design.
+- Existing website demos cover Exterior Ideas, finish alternatives and Ask Jodu.
+  Exterior Ideas are inspiration images, not measured geometry. Do not present
+  a manually authored interior as AI-generated evidence. Ask Jodu answers with
+  project sources; the current source also supports bounded finish/facade
+  proposals, but the existing demo only proves question answering.
 
-Phone and web are equal, connected surfaces over shared owners (Rust cores,
-backend domain model, shared Flutter Sketch/Builder engine), with the phone
-serving as the primary intent and decision surface and web/desktop adding
-precision 2D/3D modelling:
+## Developing platform capabilities
 
-- **Phone (`com.jodulabs.jodu` on Google Play, Live beta):** Account-required
-  primary mobile surface built on Flutter with native Rust FFI and Filament 3D.
-  Opens to a unified Houses collection for AI-led Builder steps, space
-  sketching, exterior and finish selection, 3D walkthroughs, and reviewing,
-  issuing or approving revisions (shared live sessions and presentation links
-  can still be viewed by guests without an account). *(Note: retired standalone
-  offline site-visit vaults and signed-out sketching are gone — never describe
-  the phone app as an offline field-capture companion.)*
-- **Browser (`jodu.io`, Live beta):** Account-required workspace running the
-  same Sketch & AI Builder flow and house revision home, plus **Plans** (the
-  precision 2D/3D authoring, sheet composition and BOQ workspace, with touch
-  navigation support on tablets).
-- **Desktop (In preparation):** Tauri v2 packaged local runtime around the full
-  authoring workflow with a local Python sidecar under a cloud lease. No public
-  installers yet.
+Public copy must explicitly label these **In development** until release is
+verified. Implementation in a repository is not evidence of public availability.
 
-## Visual & UI exposure policy
+### Home concepts
 
-- **Protect product surface area:** Do not publish full-screen workspace UI
-  screenshots, toolbar layouts, or step-by-step workflow screen recordings on
-  the public `/company` site.
-- **Keep proof architectural and output-focused:**
-  - `/showcase/hero.png` and `/showcase/laterite-house.glb` (The Gable House, an
-    authored 40 × 60 ft G+1 model exported directly from Jodu, not a built
-    client project) remain the interactive 3D output proof for now.
-  - Explain the system through clear editorial diagrams and plainspoken
-    technical architecture rather than UI chrome tours.
-- Keep the existing brand mark `/brand/jodu-icon.svg`; never redraw or recolour.
+The primary audience is a homeowner exploring a home on a phone. Designers can
+use the same experience; web provides continuation. The shared editor supports
+rooms as movable/resizable pieces, useful dimensions, illustrative 3D, and
+AI-assisted sketch refinement. The current integration is still under review.
+
+Sketches are independent of professional projects. Explicitly creating a new
+project from a reviewed sketch generates a plan once; later sketch edits do
+not change that project. A concept is not a construction-ready design. Do not
+promise autonomous end-to-end house generation or that the current public
+Android release already contains the concept editor.
+
+### House members, issued revisions and approvals
+
+The new web flow brings a Lead designer, Design assistants, Homeowners,
+Contractors and Reviewers into one house project. Administration is separate
+from design responsibility. Working-design and price access are per person.
+Do not copy the old role matrix in the feature ledger: it lags the canonical
+product description and current permission implementation.
+
+The Lead issues a fixed revision with a change summary. Later working edits do
+not rewrite it. Notes and explicit homeowner approvals belong to a specific
+revision and person. Comparing revisions includes design and quantity changes;
+price-authorised people can see estimate differences. An estimate difference
+is not an agreed variation; an issue or homeowner approval is not professional
+engineering sign-off. This is asynchronous collaboration, not simultaneous
+editing. Native mobile Houses is outside this web change.
+
+## Platforms and release claims
+
+Existing availability baseline: 2026-08-13, retained without claiming a new release.
+
+- Browser: jodu.io is the existing account-based product entry point.
+  Do not promise unrestricted/free signup or new production features without
+  verification.
+- Android: existing Google Play link is
+  https://play.google.com/store/apps/details?id=com.jodulabs.jodu.
+  Previously demonstrated release: offline field capture, briefs, measurements,
+  photos and notes, with reviewed contributions sent to a linked project.
+  It does not directly author the professional building model.
+- Desktop: in preparation; no public installers or version claims.
+- Do not make new macOS, iOS, cloud handoff, pricing or release-date promises.
+
+## Images and evidence
+
+Use committed local assets, never private repository URLs. Keep the existing
+brand mark `/brand/jodu-icon.svg`; do not redraw it.
+
+- `/showcase/hero.png` and `laterite-house.glb`: The Gable House, an authored
+  40 × 60 ft, ground-plus-first-floor showcase. It is not a built client project.
+- Plan, exterior, schedules and estimate screenshots are real product captures.
+- ₹45.65 lakh is an illustrative estimate using illustrative rates, not a
+  quotation or market price. The detailed capture record is in
+  `docs/showcase-evidence.md` (2026-10-07).
+- `/showcase/sheets.png` exists in the current site; its later capture provenance
+  is not established by the older ledger, which records a strict-export blocker.
+  Do not claim the current positioning update verified that export.
+- `/product/plan-sheet-30x40-g1-1.png` and `ground-plan-30x40-1.png` are authentic
+  output from the separate canonical 30 × 40 ft G+1 reference project.
+- `website-*` clips show the existing feature demonstrations. They do not
+  demonstrate the new concept editor or issued-revision workflow.
+- Mobile images show field capture on a fictional Sharma Residence project.
+  Do not label them as the new concept experience.
 
 ## Copy rules
 
-1. Lead with the thesis: rehearsing real, buildable construction in software
-   before site work starts — AI-first in workflow, deterministic in truth.
-2. Separate the long-term horizon from today's early live beta scope plainly.
-3. No invented customers, testimonials, traction metrics, or time/cost-saving
-   percentages.
-4. Never describe the Android app as an offline field-capture tool or promise
-   signed-out usage.
-5. Do not imply procurement, site progress tracking, contractor marketplaces,
-   structural engineering sign-off, MEP, municipal approval, or multi-unit
-   apartment complexes in today's beta (individual residential homes are Step 1;
-   note that the old G+2 floor-count limit was removed in Dec 2026).
-6. Never use the internal repo name (`kalakar`) in public copy or markup.
+1. Position Jodu as a platform for housing; explain capabilities through outcomes.
+2. Keep implemented, demonstrated and publicly released claims distinct.
+3. No invented customers, testimonials, metrics, prices or time-saving numbers.
+4. Keep concepts distinct from professional construction design, and sketches
+   distinct from linked/synchronised project geometry.
+5. Do not imply structural calculations, MEP, municipal approval, automatic
+   CAD recognition or buildings above G+2 in the professional workflow.
+6. Do not position against drafting tools. DXF/DWG are exchange formats.
+7. Do not use the label BIM or internal architecture terminology in public copy.
+8. Keep the page focused. Use real product media and clear development labels;
+   do not manufacture screenshots of unfinished features.
+
+## Sources to revisit
+
+Product repository `../kalakar`:
+
+- `docs/context/product.md` (reviewed 2026-10-19)
+- `docs/features/sketches.md` (integration in progress 2026-10-20)
+- `docs/features/project-members-and-issued-revisions.md` (review 2026-10-20)
+- `docs/features/project-authoring-assistant.md`
+- `services/frontend/src/App.tsx`, `pages/ProjectHomePage.tsx`,
+  `components/projectHome/`, `pages/SketchPage.tsx`
+
+Re-check source and release evidence before promoting a development feature to
+an availability claim. Code takes precedence where older prose contradicts it.
