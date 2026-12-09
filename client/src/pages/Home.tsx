@@ -1,95 +1,497 @@
-import { lazy, Suspense, useState } from "react";
-import { ArrowRight, ArrowUpRight, Menu, X, Box } from "lucide-react";
-import AIShowcase from "../components/AIShowcase";
-import InlineClip from "../components/InlineClip";
+/* Design philosophy: Editorial Utility — a clear company thesis, architectural system blueprint and honest stage record for investors, collaborators and future team members, without exposing copyable workspace UI chrome. */
+import { lazy, Suspense, useEffect, useState } from "react";
+import { ArrowRight, ArrowUpRight, Box, Menu, X } from "lucide-react";
 import JoduMark from "../components/brand/JoduMark";
+import PersonCard from "../components/PersonCard";
 import SiteFooter from "../components/SiteFooter";
-import { company } from "../company";
+import { company, team } from "../company";
+
 const HouseShowcase = lazy(() => import("../components/HouseShowcase"));
+
 const appUrl = "https://jodu.io/";
-const playUrl = "https://play.google.com/store/apps/details?id=com.jodulabs.jodu";
-const phones = [
-  { src: "/company/showcase/mobile-1.png", alt: "The Jodu Android app for the Sharma Residence project, offering a site visit and a house brief" },
-  { src: "/company/showcase/mobile-2.png", alt: "A house brief in the Jodu Android app: a family of five, three bedrooms, a pooja room and a home office" },
+
+const thesisPillars = [
+  {
+    index: "01",
+    label: "Beyond flat files & heavy BIM",
+    title: "Built for how India actually builds.",
+    copy: "Heavyweight Western BIM tools assume large commercial specialist silos; everyday projects fall back to 2D CAD lines, rough spreadsheets and WhatsApp threads. When a wall moves or a finish changes, drawings, quantities and expectations immediately drift apart.",
+  },
+  {
+    index: "02",
+    label: "Buildable, not brochureware",
+    title: "We don’t model what can’t be built.",
+    copy: "Most 3D and generative housing tools produce marketing visuals meant to look convincing on a screen. Jodu models construction reality: plot geometry, Indian masonry assemblies, physical integrity checks, connected drawings and measured quantities in local units.",
+  },
+  {
+    index: "03",
+    label: "AI-first, build-order guidance",
+    title: "AI leads the steps. The engine owns the truth.",
+    copy: "Instead of dropping people onto a blank CAD canvas, Jodu’s AI Builder leads a project in real build order — from site and brief trade-offs to room layouts, exterior, structure and finishes — while a deterministic engine checks every move and waits for human acceptance.",
+  },
 ];
-const views = [
-  { name: "Plan", image: "/company/showcase/plan.png", title: "Draw with intent. Edit with precision.", copy: "Work floor by floor with exact dimensions, snaps and editable properties.", alt: "The Gable House ground-floor plan in Jodu’s authoring workspace" },
-  { name: "3D", image: "/company/showcase/exterior.png", title: "See what you are building.", copy: "Review the roof, openings and materials in the same model.", alt: "The Gable House in Jodu’s 3D review workspace" },
-  { name: "Sheets", image: "/company/showcase/sheets.png", title: "Drawing sets for the next step.", copy: "Compose plans and elevations into sheets for site, approval or client review, and export the PDF set.", alt: "A client review drawing sheet for The Gable House with floor plans and elevations in Jodu" },
-  { name: "Schedules", image: "/company/showcase/schedules.png", title: "The details stay with the house.", copy: "Door, window, room and finish schedules read straight from the model.", alt: "Model-derived schedules for The Gable House" },
-  { name: "Quantities", image: "/company/showcase/estimate.png", title: "Understand the work behind the design.", copy: "Measured quantities, your own rates and a priced bill of quantities.", alt: "The Gable House bill of quantities in Jodu" },
+
+const architectureStages = [
+  {
+    step: "Stage 01 · Intent",
+    title: "Build-order AI Builder & space sketch",
+    summary: "Start from a real site (plot, roads, neighbours, setbacks) or a human-checked PDF/CAD drawing. Shape the brief, explore ranked room layouts from the Rust floor planner, and choose exterior and finish directions across phone and web.",
+    rule: "Domain AI specialists surface explicit trade-offs and typed proposals — never raw unvalidated geometry.",
+  },
+  {
+    step: "Stage 02 · Digital building",
+    title: "One validated building model",
+    summary: "Accepted intent lowers into one revisioned digital house with walls, openings, stairs, preliminary structure schemes, Indian masonry and plaster layers, facade elements and room-by-room finishes.",
+    rule: "Physical integrity gates block invalid states; precision 2D/3D Plans authoring edits the exact same model.",
+  },
+  {
+    step: "Stage 03 · Applications & record",
+    title: "Outputs, diffs & soft-contract revisions",
+    summary: "Modelling is only one use of the digital building: 3D site views, PDF drawing sets, DXF/DWG and IFC4 handovers, schedules and priced Indian-unit BOQs all read straight from a pinned revision.",
+    rule: "Leads issue frozen revisions (R0, R1…) with model, quantity and estimate diffs, guided live walkthroughs and named approvals.",
+  },
 ];
-const roles = [
-  { id: "for-designers", name: "House designers & civil engineers", line: "Develop the design. Keep the details connected.", copy: "Turn requirements into detailed plans. Explore design options and prepare drawings, quantities and schedules that stay connected.", link: "Explore the workflow", href: "#workflow" },
-  { id: "for-contractors", name: "Contractors & builders", line: "Understand the work before taking it to site.", copy: "Understand the design in 3D and review measured quantities. Estimating tools turn quantities and editable rates into a priced bill of quantities (BOQ).", link: "See quantities", href: "#product-views" },
-  { id: "for-homeowners", name: "Homeowners", line: "Make your needs part of the design.", copy: "Capture your requirements and site details, explore the design in 3D and leave feedback your designer can see in context.", link: "See how to take part", href: "#feedback" },
+
+const stackNotes = [
+  {
+    name: "Shared Rust geometry & floor-planner core",
+    detail: "Pure Rust spatial kernel, bay sizer and 3D viewer core running natively on Flutter mobile (FFI) and via WebAssembly in the browser.",
+  },
+  {
+    name: "Phone-first & web parity",
+    detail: "Phone and web act as equal, account-synced surfaces over shared owners — intent and decisions on phone, precision Plans on web, Tauri desktop in prep.",
+  },
+  {
+    name: "Specialist AI & MCP runtime",
+    detail: "Multi-provider routed specialists (plus OAuth/MCP for external assistants) operating through typed tools, candidate diffs and explicit human commit gates.",
+  },
+  {
+    name: "Revision-pinned outputs",
+    detail: "Every drawing sheet, 3D GLB scene, schedule and Indian-unit quantity row traces back to an immutable building-model commit.",
+  },
 ];
-const quantitiesView = views.findIndex(item => item.name === "Quantities");
+
+const audiences = [
+  {
+    tag: "Team expansion",
+    title: "Early engineers & co-builders",
+    copy: "If you care about geometry kernels (Rust / WebAssembly), 2D/3D graphics on web and mobile, or applied AI agents constrained by real physical rules, let’s talk.",
+    cta: "Write about building together",
+    subject: "Building with Jodu — Engineering",
+  },
+  {
+    tag: "Domain collaborators",
+    title: "Civil engineers, architects & builders",
+    copy: "Practitioners across India who see the cost of disconnected drawings, guesswork estimates and site rework — and want to help shape software grounded in real construction.",
+    cta: "Share field perspective",
+    subject: "Jodu — Domain Collaboration",
+  },
+  {
+    tag: "Investors & supporters",
+    title: "Long-term backers & advisors",
+    copy: "Investors and operators interested in backing foundational, AI-first software infrastructure for Indian construction from the early live-beta stage.",
+    cta: "Start a conversation",
+    subject: "Jodu Labs — Investor / Supporter Intro",
+  },
+];
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [interactive, setInteractive] = useState(false);
-  const [view, setView] = useState(0);
-  return <div className="site-shell">
-    <header className="site-nav">
-      <a className="brand" href="#top" aria-label="Jodu home"><JoduMark /><span className="brand-word">jodu</span></a>
-      <nav id="main-navigation" className={`desktop-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
-        <a href="#who-its-for">Platform</a><a href="#workflow">Design tools</a><a href="#ai">AI assistance</a><a href="/company/about">About</a>
-      </nav>
-      <a className="nav-cta" href={appUrl} target="_blank" rel="noreferrer">Open Jodu <ArrowUpRight size={15} /></a>
-      <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-    </header>
-    <main id="top">
-      <section className="showcase-hero container" id="product">
-        <div className="hero-heading"><p className="eyebrow">A platform for housing</p><h1>Imagine. Design.<br /><span>Agree on a home.</span></h1></div>
-        <div className="hero-intro"><p>Jodu brings homeowners, designers and builders around the same house. Explore ideas, develop the design, understand the costs and make decisions together.</p><div className="hero-actions"><a className="button button-dark" href="#who-its-for">Explore Jodu <ArrowRight size={17} /></a><a className="button button-outline" href="#ai">See AI in action</a></div></div>
-        <div className="hero-model" id="showcase">
-          {interactive ? <Suspense fallback={<p className="model-status" role="status">Opening the 3D viewer…</p>}><HouseShowcase /></Suspense> : <>
-            <img className="hero-poster" src="/company/showcase/hero.png" alt="The Gable House, authored in Jodu: a two-storey home with a pitched roof, timber gable and covered entrance" fetchPriority="high" />
-            <button className="explore-button" onClick={() => setInteractive(true)}><Box size={18} /> Explore the house in 3D <ArrowRight size={17} /></button>
-          </>}
-          <div className="house-label"><span className="eyebrow">01 / The Gable House</span><span>40 × 60 ft plot · Ground + first floor</span></div>
-        </div>
-      </section>
-      <section className="section container who-section" id="who-its-for">
-        <div className="section-heading"><p className="eyebrow">Built around the house</p><h2>One home.<br />Everyone involved.</h2><p>Jodu Labs is building a platform for housing in India, connecting the people, design information and decisions that shape a home.</p></div>
-        <div className="role-grid">{roles.map(role => <article className="role" id={role.id} key={role.id}>
-          <h3 className="role-name">{role.name}</h3><p className="role-line">{role.line}</p><p>{role.copy}</p>
-          <a className="text-link" href={role.href} onClick={role.href === "#product-views" ? () => setView(quantitiesView) : undefined}>{role.link} <ArrowRight size={16} /></a>
-        </article>)}</div>
-      </section>
-      <AIShowcase />
-      <section className="feedback-section container" id="feedback">
-        <div className="feedback-copy"><p className="eyebrow">Decisions together</p><h2>Discuss changes<br />where they matter.</h2><p>Share a 3D view with your client. They capture a view, mark a spot and leave a note you can review in the project.</p><p className="feedback-quote">A window position, a room layout, a finish: give each conversation a clear place to start.</p></div>
-        <InlineClip id="website-project-feedback" label="A client marks a spot on a captured view of the house and adds a note; the designer opens that note in the project" />
-      </section>
-      <section className="mobile-section container" id="mobile">
-        <div className="mobile-copy"><p className="eyebrow">Jodu on mobile</p><h2>Start the project<br />from your phone.</h2><p>Homeowners and site visitors capture the house brief and site details on their phone. They arrive in the Jodu project for the designer to review.</p><a className="play-badge" href={playUrl} target="_blank" rel="noreferrer"><img src="/company/showcase/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" /></a><div className="app-soon"><h3>In development: home concepts</h3><p>Arrange rooms, explore a layout in 3D and refine ideas with AI. We’re building a concept experience for your phone, with continuation on the web.</p><a className="text-link" href="#next">Explore the direction <ArrowRight size={16} /></a></div></div>
-        <div className="phone-row">{phones.map(phone => <img className="phone" src={phone.src} alt={phone.alt} width={720} height={1416} loading="lazy" key={phone.src} />)}</div>
-      </section>
-      <section className="section container product-section" id="workflow">
-        <div className="section-heading"><p className="eyebrow">Professional design tools</p><h2>Turn the design<br />into the details.</h2><p>For Indian G+1 and G+2 homes: connected plans, 3D views, schedules and estimates, with the designer in control.</p></div>
-        <div className="view-tabs" id="product-views" role="tablist" aria-label="House product views">{views.map((item,index) => <button id={`view-tab-${index}`} role="tab" aria-selected={index===view} aria-controls="house-view" tabIndex={index===view?0:-1} key={item.name} onClick={() => setView(index)} onKeyDown={event => {if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();const next=(view+(event.key==='ArrowRight'?1:-1)+views.length)%views.length;setView(next);document.getElementById(`view-tab-${next}`)?.focus();}}}>{item.name}</button>)}</div>
-        <div className="view-panel" id="house-view" role="tabpanel" aria-labelledby={`view-tab-${view}`}>
-          <a className="media-frame media-product" href={views[view].image} target="_blank" rel="noreferrer" aria-label={`Open full ${views[view].name.toLowerCase()} image`}><img src={views[view].image} alt={views[view].alt} loading="lazy" width="1600" height="1000" /></a>
-          <div className="view-copy">{view === quantitiesView && <div className="estimate-example"><strong>₹45.65 lakh</strong><span>Illustrative estimate</span></div>}<h3>{views[view].title}</h3><p>{views[view].copy}</p></div>
-        </div>
-        <div className="deliverables"><h3>What you can hand over</h3><ul>
-          <li><strong>Drawing sheets</strong><span>PDF</span></li>
-          <li><strong>Plans</strong><span>DXF for CAD</span></li>
-          <li><strong>Schedules</strong><span>On PDF drawing sheets</span></li>
-          <li><strong>Bill of quantities &amp; estimate</strong><span>PDF</span></li>
-          <li><strong>3D model</strong><span>IFC</span></li>
-        </ul></div>
-      </section>
-      <section className="section container platform-next" id="next" aria-labelledby="next-title">
-        <div className="section-heading"><p className="eyebrow">The platform is growing</p><h2 id="next-title">From an idea of home<br />to a shared decision.</h2><p>In development: two new ways to bring more of the housing journey into Jodu.</p></div>
-        <div className="next-features">
-          <article><span className="status-pill">In development</span><h3>Imagine your home.</h3><p>Start with the rooms and spaces you need. Move and resize them, explore an illustrative 3D view and refine the sketch with AI. Take a reviewed sketch into a new professional design project when you’re ready.</p><p className="next-detail">Designed for phones, with continuation on the web. Detailed construction design stays with the professional workflow.</p></article>
-          <article><span className="status-pill">In development</span><h3>Know what everyone is reviewing.</h3><p>Bring the homeowner, design team, contractor and reviewers into one house project. Share a fixed revision, compare design and quantity changes, and keep notes and homeowner approvals attached to that version.</p><p className="next-detail">The working design can keep moving while the shared revision stays intact. Price visibility follows each person’s access.</p></article>
-        </div>
-      </section>
-      <section className="access-section" id="access"><div className="container access-inner"><div><h2>Bring your next house project into Jodu.</h2><p>Designing, planning your own home or preparing to build? Tell us where you are in the journey.</p><div className="hero-actions"><a className="button button-dark" href={appUrl} target="_blank" rel="noreferrer">Open Jodu <ArrowUpRight size={17} /></a><a className="text-link" href={`mailto:${company.email}?subject=Jodu%20housing%20project`}>Email Jodu Labs <ArrowUpRight size={16} /></a></div></div><div className="product-notes"><details><summary>What is Jodu?</summary><p>Jodu is a platform for housing, bringing design tools, project information and the people around a home together. Today you can develop a house design, prepare documents and estimates, and collect feedback. Home concepts and revision-based collaboration are in development.</p></details><details><summary>Can I work without AI?</summary><p>Yes. Draw and edit the house directly; AI assistance is optional.</p></details><details><summary>Can I explore my own home ideas?</summary><p>The homeowner concept experience is in development: arrange rooms, explore in 3D and refine a sketch with AI. Creating a professional project from a sketch is an explicit next step. A concept is not a construction-ready design.</p></details><details><summary>Does Jodu do structural design?</summary><p>No. Jodu does not replace structural calculations or professional engineering review.</p></details><details><summary>Where can I use Jodu?</summary><p>In the browser at jodu.io. See <a href="/company/downloads">platform status</a> for release information.</p></details></div></div></section>
-    </main>
-    <SiteFooter />
-  </div>;
+
+  useEffect(() => {
+    document.title = "Jodu Labs | Rehearsing real construction in software";
+  }, []);
+
+  return (
+    <div className="site-shell">
+      <a className="visually-hidden skip-link" href="#main-heading">
+        Skip to main content
+      </a>
+
+      <header className="site-nav">
+        <a className="brand" href="#top">
+          <JoduMark />
+          <span className="brand-word">jodu</span>
+        </a>
+        <nav
+          id="main-navigation"
+          className={`desktop-nav ${menuOpen ? "is-open" : ""}`}
+          aria-label="Primary"
+          onClick={() => setMenuOpen(false)}
+        >
+          <a href="#thesis">Thesis</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#stage">Horizon &amp; stage</a>
+          <a href="#team">Team</a>
+          <a href="#connect">Connect</a>
+          <a href="/company/downloads">Platform status</a>
+        </nav>
+        <a className="nav-cta" href={appUrl} target="_blank" rel="noreferrer">
+          Live beta <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+      </header>
+
+      <main id="top">
+        <section className="showcase-hero container">
+          <div className="hero-heading">
+            <p className="eyebrow">Jodu Labs · AI-first construction software</p>
+            <h1 id="main-heading" tabIndex={-1}>
+              Rehearse real construction in software.
+              <br />
+              <span>Before work starts on site.</span>
+            </h1>
+          </div>
+          <div className="hero-intro">
+            <p>
+              We are building Jodu to make the construction process in India genuinely
+              software-backed — modelling what can actually be built, not marketing
+              renders, so spaces, materials, drawings, quantities and decisions align
+              while changes are still cheap.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-dark" href="#connect">
+                Connect with Jodu Labs <ArrowRight size={17} aria-hidden="true" />
+              </a>
+              <a className="button button-outline" href="#thesis">
+                Read the thesis
+              </a>
+            </div>
+          </div>
+
+          <div className="hero-model" id="showcase">
+            {interactive ? (
+              <Suspense
+                fallback={
+                  <p className="model-status" role="status">
+                    Opening the 3D building model…
+                  </p>
+                }
+              >
+                <HouseShowcase />
+              </Suspense>
+            ) : (
+              <>
+                <img
+                  className="hero-poster"
+                  src="/company/showcase/hero.png"
+                  alt="The Gable House, a two-storey laterite home model exported from Jodu’s building engine"
+                  width={1321}
+                  height={623}
+                  fetchPriority="high"
+                />
+                <button
+                  className="explore-button"
+                  type="button"
+                  onClick={() => setInteractive(true)}
+                >
+                  <Box size={18} aria-hidden="true" /> Inspect 3D model output{" "}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </button>
+              </>
+            )}
+            <div className="house-label">
+              <span className="eyebrow">Output proof / The Gable House</span>
+              <span>40 × 60 ft G+1 digital house · exported from Jodu’s building model</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="section container thesis-section" id="thesis">
+          <div className="thesis-header">
+            <div>
+              <p className="eyebrow">01 / The thesis</p>
+              <h2>
+                Buildable reality,
+                <br />
+                <em>not marketing outputs.</em>
+              </h2>
+            </div>
+            <p className="thesis-lead">
+              In physical construction, discovering a mistake on site costs concrete,
+              masonry and trust. Software should let everyone involved build and check
+              the project digitally first — grounded in real dimensions, local
+              materials and measured work.
+            </p>
+          </div>
+
+          <div className="role-grid">
+            {thesisPillars.map(pillar => (
+              <article className="role thesis-pillar" key={pillar.index}>
+                <p className="role-name">
+                  {pillar.index} · {pillar.label}
+                </p>
+                <h3 className="role-line">{pillar.title}</h3>
+                <p>{pillar.copy}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="architecture-section" id="architecture">
+          <div className="container">
+            <div className="thesis-header architecture-header">
+              <div>
+                <p className="eyebrow">02 / System architecture</p>
+                <h2>
+                  AI-led intent on top.
+                  <br />
+                  <em>Deterministic truth underneath.</em>
+                </h2>
+              </div>
+              <p className="thesis-lead">
+                AI wrappers fail in construction because language models hallucinate
+                geometry. Jodu separates expressive intent from engineering truth: one
+                validated building model drives every downstream view, sheet and
+                quantity across phone and web.
+              </p>
+            </div>
+
+            <ol className="blueprint-flow" role="list">
+              {architectureStages.map(item => (
+                <li className="blueprint-stage" key={item.step}>
+                  <span className="blueprint-step">{item.step}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  <p className="blueprint-rule">{item.rule}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="stack-ledger">
+              <h3 className="stack-ledger-title">Engineering foundation</h3>
+              <ul className="stack-grid" role="list">
+                {stackNotes.map(note => (
+                  <li key={note.name}>
+                    <strong>{note.name}</strong>
+                    <span>{note.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="section container stage-section" id="stage">
+          <div className="thesis-header">
+            <div>
+              <p className="eyebrow">03 / Horizon &amp; stage honesty</p>
+              <h2>
+                A wider horizon.
+                <br />
+                <em>A disciplined first step.</em>
+              </h2>
+            </div>
+            <p className="thesis-lead">
+              The vision is ahead of where the product stands today — and we prefer to
+              state that plainly. Rather than promising an end-to-end construction
+              suite on slides, Jodu is proving the core software rehearsal on one
+              concrete wedge first.
+            </p>
+          </div>
+
+          <div className="stage-ledger">
+            <article className="stage-card stage-card-live">
+              <div className="stage-card-head">
+                <span className="status-pill status-pill-live">Early live beta · Step 1</span>
+                <span className="stage-meta">Phone + Browser</span>
+              </div>
+              <h3>Individual Indian residential homes, pre-site.</h3>
+              <p>
+                Built solo and live in early beta today for taking an Indian home from
+                first plot and brief to an agreed, buildable record:
+              </p>
+              <ul className="stage-list" role="list">
+                <li>
+                  Phone-first and web-parity AI Builder leading projects in build
+                  order — starting from a plot or a human-checked PDF/image/CAD
+                  drawing reference.
+                </li>
+                <li>
+                  Validated digital house model with real site context, Indian
+                  masonry and plaster layers, openings, stairs, facade treatments and
+                  room-by-room finishes, plus precision 2D/3D Plans on web.
+                </li>
+                <li>
+                  Model-derived 3D walkthroughs, PDF drawing sets, schedules, DXF/DWG
+                  and IFC4 handover, and measured BOQs in Indian units with editable
+                  rates.
+                </li>
+                <li>
+                  Role-scoped house membership (Lead, Assistant, Homeowner,
+                  Contractor, Reviewer), frozen issued revisions as a soft contract,
+                  quantity/estimate diffs and named approvals.
+                </li>
+              </ul>
+            </article>
+
+            <article className="stage-card">
+              <div className="stage-card-head">
+                <span className="status-pill">Direction &amp; current boundaries</span>
+                <span className="stage-meta">Where this leads</span>
+              </div>
+              <h3>One digital building, many applications ahead.</h3>
+              <p>
+                Individual homes and pre-construction are Step 1 for proving the
+                digital building model — not the ceiling of what Jodu Labs is built
+                to do:
+              </p>
+              <ul className="stage-list" role="list">
+                <li>
+                  <strong>Beyond modelling:</strong> Once a buildable digital model
+                  exists, it unlocks variants and what-if cost comparisons, explicit
+                  open-decision tracking, stage-wise payment milestones and material
+                  schedules.
+                </li>
+                <li>
+                  <strong>Wider building types &amp; site reality:</strong> Nothing
+                  in the core architecture caps Jodu at individual houses — expanding
+                  to apartments, multi-unit projects and downstream procurement/site
+                  workflows follows as each layer matures.
+                </li>
+                <li>
+                  <strong>Not claimed today:</strong> Jodu does not currently provide
+                  procurement, contractor marketplaces, live site-progress tracking,
+                  structural engineering calculations, MEP drawings or municipal
+                  approval sign-off. Desktop installers are in preparation.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section className="section container team-section" id="team">
+          <div className="thesis-header">
+            <div>
+              <p className="eyebrow">04 / People &amp; origin</p>
+              <h2>
+                Built close to
+                <br />
+                <em>real construction.</em>
+              </h2>
+            </div>
+            <p className="thesis-lead">
+              Jodu Labs is based in Honavar, Uttara Kannada, Karnataka — grounded in
+              everyday Indian building conditions, local materials and real project
+              budgets rather than metro-only brochure assumptions.
+            </p>
+          </div>
+
+          <div className="team-layout">
+            <div className="about-card">
+              <h3 className="about-label">Team &amp; advisory</h3>
+              {team.map(person => (
+                <PersonCard person={person} key={person.name} />
+              ))}
+            </div>
+
+            <aside className="about-card company-facts-card" aria-label="Company facts and recognition">
+              <div>
+                <h3 className="about-label">Recognition</h3>
+                <img
+                  className="recognition-badge"
+                  src="/company/recognition/nvidia-inception-program-badge.svg"
+                  alt="Member of NVIDIA Inception"
+                  width={200}
+                  height={87}
+                  loading="lazy"
+                />
+                <p className="company-fact-note">
+                  Jodu Labs is a member of the NVIDIA Inception program for startups
+                  building with AI and graphics.
+                </p>
+              </div>
+              <div className="company-record">
+                <h3 className="about-label">Company record</h3>
+                <dl className="fact-dl">
+                  <div>
+                    <dt>Entity</dt>
+                    <dd>{company.legalName}</dd>
+                  </div>
+                  <div>
+                    <dt>Base</dt>
+                    <dd>{company.location}</dd>
+                  </div>
+                  <div>
+                    <dt>Surfaces</dt>
+                    <dd>
+                      <a className="text-link" href="/company/downloads">
+                        Web &amp; Android live beta · Desktop in prep{" "}
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section className="connect-section" id="connect">
+          <div className="container">
+            <div className="thesis-header">
+              <div>
+                <p className="eyebrow">05 / Connect with Jodu Labs</p>
+                <h2>
+                  The foundation is live.
+                  <br />
+                  <em>Let’s build what’s next.</em>
+                </h2>
+              </div>
+              <p className="thesis-lead">
+                Jodu has been built solo to early live beta. Turning software-backed
+                construction into an industry standard takes exceptional engineers,
+                grounded domain partners and patient supporters.
+              </p>
+            </div>
+
+            <div className="connect-grid">
+              {audiences.map(item => (
+                <article className="connect-card" key={item.tag}>
+                  <span className="role-name">{item.tag}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.copy}</p>
+                  <a
+                    className="text-link"
+                    href={`mailto:${company.email}?subject=${encodeURIComponent(item.subject)}`}
+                  >
+                    {item.cta} <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </article>
+              ))}
+            </div>
+
+            <div className="connect-bar">
+              <p>
+                Direct inquiries:{" "}
+                <a className="direct-mail" href={`mailto:${company.email}`}>
+                  {company.email}
+                </a>
+              </p>
+              <div className="connect-bar-links">
+                <a className="button button-dark" href={`mailto:${company.email}?subject=${encodeURIComponent("Connecting with Jodu Labs")}`}>
+                  Email the founder <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <a className="button button-outline" href={appUrl} target="_blank" rel="noreferrer">
+                  Open live beta (jodu.io) <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
 }

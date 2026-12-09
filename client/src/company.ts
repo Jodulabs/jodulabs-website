@@ -23,7 +23,7 @@ export const team: Person[] = [
     name: "Guruprasad Hegde",
     role: "Founder",
     photo: "/company/team/guruprasad-hegde.jpg",
-    bio: "Software engineer. I believe every house should be designed digitally before it’s built, not only the high-end ones. Jodu is my attempt to make that the default for homes across India.",
+    bio: "Software engineer building Jodu from Honavar, Karnataka. I believe buildings should be rehearsed in software before work starts on site — not as marketing renders, and not only on high-end commercial projects, but as real, buildable models.",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/guruprasad-hegde-9b6830356/" },
       { label: "X", href: "https://x.com/gruuprasad" },
@@ -34,7 +34,7 @@ export const team: Person[] = [
     name: "Mahabaleshwar Hegde",
     role: "Investor & Advisor",
     photo: "/company/team/mahabaleshwar-hegde.jpg",
-    bio: "Software engineer with decades of experience in the IT industry. I solve problems around customer needs and help make sure customers succeed. Advisor in product ideas and strategies.",
+    bio: "Software engineer with decades of experience in the IT industry. Focused on solving real customer problems, product direction and long-term strategy.",
     links: [],
   },
 ];

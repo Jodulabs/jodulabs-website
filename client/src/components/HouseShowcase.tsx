@@ -14,7 +14,7 @@ export default function HouseShowcase() {
     const camera = new THREE.PerspectiveCamera(34, 1, .1, 500);
     let renderer: THREE.WebGLRenderer;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); }
-    catch { setStatus("3D is unavailable in this browser. You can still inspect the house views below."); return; }
+    catch { setStatus("3D preview is unavailable in this browser."); return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -59,7 +59,7 @@ export default function HouseShowcase() {
       } else {
         dispose(model);
       }
-    }, undefined, () => { if (!stopped) setStatus("The model could not load. Inspect the captured views below."); });
+    }, undefined, () => { if (!stopped) setStatus("The 3D house model could not load."); });
     resize(); render();
     return () => {
       stopped = true;

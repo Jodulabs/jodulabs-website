@@ -1,5 +1,7 @@
 # Product website showcase evidence
 
+> **2026-12-09 positioning update:** Workspace UI screenshots (`plan.png`, `exterior.png`, `schedules.png`, `sheets.png`, `estimate.png`, `mobile-*.png`, `client/public/product/*`) and Remotion UI clips (`website-*`) were removed from `client/public/` so `jodu.io/company` protects product UI surface area and focuses on company thesis, architecture and output proof. Only `hero.png` and `laterite-house.glb` remain deployed. Historical capture provenance is preserved below.
+
 Captured 2026-10-07 from the real Jodu platform. Website branch: `product-showcase`.
 Product branch: `website-showcase` (base `origin/main` at `96c5777b`, product fixes committed locally at `c02f1bef`; further supporting fixes uncommitted).
 
