@@ -1,0 +1,121 @@
+.jf-header,
+.jf-footer {
+  --jf-paper: #fff;
+  --jf-ink: #0d272a;
+  --jf-muted: #40565a;
+  --jf-line: #dbe4e5;
+  background: var(--jf-paper);
+  color: var(--jf-ink);
+}
+.jf-wrap {
+  width: min(1160px, calc(100% - 112px));
+  margin-inline: auto;
+}
+.jf-header,
+.jf-footer {
+  font-size: 0.92rem;
+}
+.jf-navrow,
+.jf-footrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+.jf-navrow {
+  border-bottom: 1px solid var(--jf-line);
+}
+.jf-header nav,
+.jf-footer nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.jf-header nav a,
+.jf-footer nav a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.jf-header nav a[aria-current="page"],
+.jf-header nav a:hover,
+.jf-footer nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.33em;
+}
+.jf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 1.18rem;
+  white-space: nowrap;
+}
+.jf-brand img {
+  width: 26px;
+  height: 26px;
+}
+.jf-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 8px 14px;
+  background: white;
+}
+.jf-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+.jf-footer {
+  border-top: 1px solid var(--jf-line);
+  padding: 16px 0 26px;
+}
+.jf-footer p {
+  font-size: 0.82rem;
+  color: var(--jf-muted);
+  padding-top: 11px;
+  border-top: 1px solid var(--jf-line);
+  margin: 0;
+}
+@media (max-width: 960px) {
+  .jf-wrap {
+    width: calc(100% - 64px);
+  }
+}
+@media (max-width: 700px) {
+  .jf-wrap {
+    width: calc(100% - 36px);
+  }
+  .jf-navrow {
+    min-height: 64px;
+    gap: 10px;
+  }
+  .jf-header nav {
+    gap: 9px;
+    font-size: 0.83rem;
+  }
+  .jf-brand {
+    font-size: 1rem;
+    gap: 5px;
+  }
+  .jf-brand img {
+    width: 21px;
+    height: 21px;
+  }
+  .jf-footrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .jf-footer nav {
+    gap: 8px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.jf-header) {
+    scroll-behavior: auto;
+  }
+}

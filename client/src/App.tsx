@@ -1,4 +1,4 @@
-/* Design philosophy: Sober Product Site — keep routing clear and utility-oriented: Product, Demo, and Downloads. */
+/* Company, product, and supporting pages behind the /company prefix. */
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -8,11 +8,13 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Downloads from "./pages/Downloads";
 import About from "./pages/About";
+import Product from "./pages/Product";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/product" component={Product} />
       <Route path="/downloads" component={Downloads} />
       <Route path="/about" component={About} />
       <Route path="/404" component={NotFound} />

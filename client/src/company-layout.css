@@ -1,0 +1,255 @@
+.jc-page,
+.jc-about {
+  --jc-paper: #fff;
+  --jc-ink: #0d272a;
+  --jc-muted: #40565a;
+  --jc-line: #dbe4e5;
+  --jc-soft: #eef5f4;
+  color: var(--jc-ink);
+  background: var(--jc-paper);
+}
+.jc-page h1,
+.jc-page h2,
+.jc-page h3,
+.jc-about .about-title,
+.jc-note h2 {
+  color: inherit;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.037em;
+  margin: 0;
+}
+.jc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 6.3vw, 92px);
+  align-items: center;
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.jc-hero h1 {
+  font-size: clamp(2.8rem, 5.35vw, 5.05rem);
+  text-wrap: balance;
+}
+.jc-intro p {
+  font-size: clamp(1.1rem, 1.55vw, 1.28rem);
+  line-height: 1.53;
+  margin: 0 0 22px;
+  max-width: 45ch;
+}
+.jc-page p,
+.jc-about .about-intro,
+.jc-note p {
+  color: var(--jc-muted);
+}
+.jc-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+}
+.jc-button {
+  background: #0d3438;
+  color: #fff;
+  padding: 11px 17px;
+  font-weight: 600;
+  border-radius: 5px;
+}
+.jc-button:hover {
+  background: #175258;
+}
+.jc-link {
+  color: #124c50;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  font-weight: 600;
+}
+.jc-link:hover {
+  color: #0b2c30;
+}
+.jc-purpose,
+.jc-product,
+.jc-team {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 24px 52px;
+}
+.jc-purpose,
+.jc-team {
+  border-top: 1px solid var(--jc-line);
+  padding-block: 42px;
+}
+.jc-purpose h2,
+.jc-team h2,
+.jc-contact h2,
+.jc-note h2 {
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+}
+.jc-purpose h2 {
+  max-width: 18ch;
+}
+.jc-purpose p,
+.jc-product p {
+  margin: 0 0 12px;
+  max-width: 53ch;
+  font-size: 1.09rem;
+  line-height: 1.54;
+}
+.jc-product {
+  background: var(--jc-soft);
+  border: 1px solid #d9e7e6;
+  border-radius: 9px;
+  padding: 28px 30px;
+  margin-block: 0 42px;
+}
+.jc-product-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.jc-product-brand h2 {
+  font-size: 1.95rem;
+}
+.jc-product-brand img {
+  width: 37px;
+  height: 37px;
+}
+.jc-product-brand span {
+  border: 1px solid #b7d3d1;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 5px;
+  color: #234b4f;
+  font-size: 0.84rem;
+}
+.jc-team > div > p {
+  margin: 0.6rem 0 0;
+}
+.jc-team ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jc-team li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.jc-team li img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.jc-team li h3 {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.jc-team li p {
+  margin: 4px 0 0;
+  font-size: 0.91rem;
+}
+.jc-contact {
+  border-top: 1px solid var(--jc-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 32px 40px;
+}
+.jc-contact h2 {
+  font-size: 1.48rem;
+  letter-spacing: -0.02em;
+}
+.jc-about .about-main {
+  width: min(850px, calc(100% - 80px));
+  padding-block: 55px;
+}
+.jc-note {
+  margin: 32px 0;
+  border-block: 1px solid var(--jc-line);
+  padding: 25px 0;
+  max-width: 70ch;
+}
+.jc-note > p {
+  line-height: 1.62;
+  font-size: 1.06rem;
+}
+.jc-note .jf-signature {
+  font-weight: 600;
+  color: var(--jc-ink);
+  margin-bottom: 0;
+}
+@media (max-width: 960px) {
+  .jc-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .jc-hero h1 {
+    max-width: 19ch;
+  }
+  .jc-team li {
+    align-items: flex-start;
+  }
+  .jc-team li img {
+    width: 60px;
+    height: 60px;
+  }
+}
+@media (max-width: 700px) {
+  .jc-about .about-main {
+    width: calc(100% - 36px);
+  }
+  .jc-purpose,
+  .jc-product,
+  .jc-team {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .jc-hero {
+    padding-block: 32px;
+    gap: 16px;
+  }
+  .jc-hero h1 {
+    text-wrap: wrap;
+    font-size: clamp(2.32rem, 8vw, 3.2rem);
+  }
+  .jc-intro p {
+    margin-block: 0 18px;
+  }
+  .jc-purpose,
+  .jc-team {
+    padding-block: 29px;
+  }
+  .jc-product {
+    padding: 21px;
+    margin-bottom: 28px;
+  }
+  .jc-team li {
+    align-items: center;
+  }
+}
+@media (max-width: 390px) {
+  .jc-team ul {
+    grid-template-columns: 1fr;
+  }
+  .jc-page .jf-header nav,
+  .jc-about .jf-header nav {
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+}
+.jc-note .jf-signature span {
+  display: block;
+  color: var(--jc-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}

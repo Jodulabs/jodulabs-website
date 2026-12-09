@@ -1,0 +1,408 @@
+.jp-main {
+  background: #fff;
+  color: #0d272a;
+  font:
+    400 1rem/1.55 system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  --jp-muted: #40565a;
+  --jp-line: #dbe4e5;
+}
+.jp-main:focus:not(:focus-visible) {
+  outline: none;
+}
+.jp-shell {
+  width: min(1192px, calc(100% - clamp(2.5rem, 9vw, 8rem)));
+  margin-inline: auto;
+}
+.jp-main h1,
+.jp-main h2,
+.jp-main h3,
+.jp-main p,
+.jp-main figure {
+  margin: 0;
+}
+.jp-main h1,
+.jp-main h2 {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-weight: 600;
+  color: inherit;
+  letter-spacing: -0.052em;
+  line-height: 1.035;
+  text-wrap: balance;
+}
+.jp-main h1 {
+  font-size: clamp(2.85rem, 5.1vw, 4.85rem);
+}
+.jp-main h2 {
+  font-size: clamp(2rem, 3.6vw, 3.6rem);
+}
+.jp-main p {
+  color: var(--jp-muted);
+}
+.jp-main a:focus-visible,
+.jp-main button:focus-visible {
+  outline: 3px solid #99583a;
+  outline-offset: 4px;
+}
+.jp-hero {
+  padding-block: clamp(3rem, 7.6vw, 7.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.13fr);
+  align-items: center;
+  gap: clamp(2.2rem, 6vw, 7rem);
+}
+.jp-main .jp-label,
+.jp-figure-head,
+.jp-plan figcaption,
+.jp-takeoff caption {
+  font:
+    600 0.7rem/1.5 ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.jp-main .jp-label {
+  color: #226167;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.4rem;
+}
+.jp-dash {
+  display: inline-block;
+  width: 1.5rem;
+  height: 2px;
+  background: currentColor;
+}
+.jp-main .jp-lede {
+  font-size: clamp(1.02rem, 1.45vw, 1.22rem);
+  line-height: 1.57;
+  margin: 1.45rem 0 1.7rem;
+  max-width: 37ch;
+}
+.jp-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: #10383c;
+  color: #fff;
+  padding: 0.68rem 1.05rem;
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+.jp-open:hover {
+  background: #175258;
+}
+.jp-main .jp-scope {
+  font-size: 0.8rem;
+  margin-top: 0.7rem;
+}
+.jp-house {
+  min-width: 0;
+}
+.jp-figure-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid #7d8377;
+  padding: 0.63rem 0;
+  color: #505b50;
+}
+.jp-house-view {
+  position: relative;
+  aspect-ratio: 1.58;
+  background: #e6e8df;
+  overflow: hidden;
+}
+.jp-house-view > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jp-house-view .house-interactive,
+.jp-house-view .house-canvas {
+  position: absolute;
+  inset: 0;
+}
+.jp-house-view .model-status,
+.jp-main .jp-loading {
+  color: #25372a;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.jp-main .jp-loading {
+  padding: 2rem;
+}
+.jp-house-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--jp-line);
+}
+.jp-house-caption strong,
+.jp-house-caption span {
+  display: block;
+}
+.jp-house-caption strong {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.jp-house-caption span {
+  font-size: 0.8rem;
+  color: var(--jp-muted);
+}
+.jp-house-caption button {
+  border: 1px solid #a3a899;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.4rem 0.74rem;
+  font: 600 0.83rem/1.4 system-ui;
+  color: #23392c;
+  white-space: nowrap;
+}
+.jp-house-caption button:hover {
+  background: #e9eadf;
+}
+
+.jp-record {
+  background: #10383c;
+  color: #fbfaf4;
+  padding-block: clamp(2.9rem, 5.6vw, 5.2rem);
+}
+.jp-main .jp-label-light {
+  color: #d7dccc;
+}
+.jp-plates {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.3rem, 7vw, 7rem);
+  margin-top: clamp(1.8rem, 3.4vw, 3.4rem);
+}
+.jp-plan-view {
+  padding: clamp(0.85rem, 2vw, 1.8rem);
+  background: #f4f3eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.jp-plan-view img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 350px;
+  display: block;
+}
+.jp-plan figcaption {
+  color: #d9dfd2;
+  font-weight: 400;
+  margin-top: 0.72rem;
+  letter-spacing: 0.045em;
+}
+.jp-main .jp-record-intro {
+  color: #f4f3eb;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  line-height: 1.52;
+  max-width: 42ch;
+}
+.jp-takeoff table {
+  width: 100%;
+  margin: 1.65rem 0 0.8rem;
+  border-collapse: collapse;
+  color: #fff;
+}
+.jp-takeoff caption {
+  text-align: left;
+  color: #ced8cc;
+  font-weight: 500;
+  padding-bottom: 0.55rem;
+}
+.jp-takeoff td,
+.jp-takeoff th {
+  border-top: 1px solid #667c6d;
+  padding: 0.7rem 0;
+  font-size: clamp(0.93rem, 1.5vw, 1.13rem);
+  font-weight: 400;
+}
+.jp-takeoff td {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.jp-takeoff th {
+  text-align: left;
+}
+.jp-takeoff tr:last-child > * {
+  border-bottom: 1px solid #667c6d;
+}
+.jp-main .jp-source {
+  color: #d4ddd2;
+  font-size: 0.85rem;
+  max-width: 53ch;
+}
+
+.jp-work {
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
+  gap: clamp(2.3rem, 7vw, 7rem);
+}
+.jp-steps {
+  counter-reset: jp-step;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.jp-steps li {
+  counter-increment: jp-step;
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--jp-line);
+}
+.jp-steps li:first-child {
+  border-top-color: #858c7e;
+}
+.jp-steps li:last-child {
+  padding-bottom: 0;
+}
+.jp-steps li::before {
+  content: "0" counter(jp-step);
+  font:
+    500 0.75rem ui-monospace,
+    monospace;
+  color: #226167;
+  margin-top: 0.4rem;
+}
+.jp-main .jp-steps h3 {
+  font: 500 1.22rem/1.35 system-ui;
+  letter-spacing: -0.026em;
+  color: #0d272a;
+  margin: 0 0 0.45rem;
+}
+.jp-steps p {
+  font-size: 0.97rem;
+  line-height: 1.62;
+  max-width: 49ch;
+}
+.jp-use {
+  border-top: 1px solid #8a9084;
+  padding-block: clamp(2.2rem, 4.8vw, 4.8rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+.jp-use h2 {
+  font-size: clamp(2rem, 3.1vw, 3.1rem);
+}
+.jp-use h2 + p {
+  margin: 0.8rem 0 0;
+  max-width: 58ch;
+}
+.jp-resources {
+  display: grid;
+  min-width: min(100%, 15rem);
+}
+.jp-resources a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--jp-line);
+  padding: 0.68rem 0;
+  font-size: 0.93rem;
+  font-weight: 550;
+  color: #10383c;
+}
+.jp-resources a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+@media (max-width: 780px) {
+  .jp-hero,
+  .jp-work,
+  .jp-plates {
+    grid-template-columns: 1fr;
+  }
+  .jp-hero {
+    gap: 2.2rem;
+  }
+  .jp-main h1 {
+    max-width: 14ch;
+  }
+  .jp-main .jp-lede {
+    max-width: 46ch;
+  }
+  .jp-house-view {
+    aspect-ratio: 1.9;
+  }
+  .jp-plan-view img {
+    max-height: 310px;
+  }
+  .jp-work,
+  .jp-plates {
+    gap: 1.6rem;
+  }
+  .jp-use {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .jp-resources {
+    width: 100%;
+    max-width: 28rem;
+  }
+  .jp-takeoff,
+  .jp-work-heading {
+    max-width: 42rem;
+  }
+}
+@media (max-width: 420px) {
+  .jp-house-caption {
+    gap: 0.5rem;
+  }
+  .jp-house-caption button {
+    font-size: 0.75rem;
+    padding-inline: 0.55rem;
+  }
+  .jp-house-view {
+    aspect-ratio: 1.53;
+  }
+  .jp-house-view .model-controls span {
+    display: none;
+  }
+  .jp-house-view .model-controls {
+    bottom: 0.5rem;
+    right: 0.5rem;
+  }
+  .jp-steps li {
+    gap: 0.8rem;
+  }
+}
+.jp-ai {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  border-top: 1px solid var(--jp-line);
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+.jp-ai > p {
+  max-width: 48ch;
+}
+@media (max-width: 700px) {
+  .jp-ai {
+    grid-template-columns: 1fr;
+  }
+}

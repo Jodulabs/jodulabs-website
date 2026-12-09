@@ -1,16 +1,7 @@
 /* Design philosophy: Utility status sheet — make each platform surface’s role, account requirement and live beta status unambiguous without stale offline claims or placeholder download buttons. */
-import { useEffect, useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Globe2,
-  Menu,
-  Monitor,
-  Smartphone,
-  X,
-} from "lucide-react";
-import JoduMark from "../components/brand/JoduMark";
-import SiteFooter from "../components/SiteFooter";
+import { useEffect } from "react";
+import { ArrowUpRight, Check, Globe2, Monitor, Smartphone } from "lucide-react";
+import { PreviewFooter, PreviewHeader } from "../components/PreviewChrome";
 import { company } from "../company";
 
 const appUrl = "https://jodu.io/";
@@ -18,55 +9,20 @@ const playUrl =
   "https://play.google.com/store/apps/details?id=com.jodulabs.jodu";
 
 export default function Downloads() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   useEffect(() => {
-    document.title = "Platform Status | Jodu Labs";
+    document.title = `Platform Status | ${company.name}`;
   }, []);
 
   return (
     <div className="utility-page">
-      <a className="visually-hidden skip-link" href="#platform-heading">
-        Skip to main content
-      </a>
+      <PreviewHeader current="downloads" />
 
-      <header className="site-nav" data-testid="downloads-navigation">
-        <a className="brand" href="/company/">
-          <JoduMark />
-          <span className="brand-word">jodu</span>
-        </a>
-        <nav
-          id="downloads-nav"
-          className={`desktop-nav ${menuOpen ? "is-open" : ""}`}
-          aria-label="Primary"
-          onClick={() => setMenuOpen(false)}
-        >
-          <a href="/company/#thesis">Thesis</a>
-          <a href="/company/#architecture">Architecture</a>
-          <a href="/company/#stage">Horizon &amp; stage</a>
-          <a className="is-active" href="/company/downloads">
-            Platform status
-          </a>
-          <a href="/company/about">About</a>
-          <a href="/company/#connect">Connect</a>
-        </nav>
-        <a className="nav-cta" href={appUrl} target="_blank" rel="noreferrer">
-          Live beta <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="downloads-nav"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </button>
-      </header>
-
-      <main className="downloads-main container">
-        <p className="downloads-kicker">Jodu Labs / Platform status</p>
+      <main
+        className="downloads-main container"
+        id="main-content"
+        tabIndex={-1}
+      >
+        <p className="downloads-kicker">{company.name} / Platform status</p>
         <div className="downloads-header">
           <div>
             <h1 id="platform-heading" tabIndex={-1}>
@@ -76,8 +32,8 @@ export default function Downloads() {
             </h1>
           </div>
           <p>
-            Jodu runs across a live browser workspace, a connected Android app on
-            Google Play and a packaged desktop runtime in preparation — thin
+            Jodu runs across a live browser workspace, a connected Android app
+            on Google Play and a packaged desktop runtime in preparation — thin
             surfaces over the same shared geometry and building-model core.
           </p>
         </div>
@@ -98,8 +54,9 @@ export default function Downloads() {
               <p>
                 Work through the AI-led Builder, arrange spaces in the shared
                 Sketch editor, refine exact construction details in the 2D/3D
-                Plans workspace, derive drawing sheets, schedules and Indian-unit
-                quantities, and issue or approve frozen house revisions.
+                Plans workspace, derive drawing sheets, schedules and
+                Indian-unit quantities, and issue or approve frozen house
+                revisions.
               </p>
               <div className="platform-actions">
                 <a
@@ -129,15 +86,18 @@ export default function Downloads() {
                   Live beta on Google Play
                 </strong>
               </div>
-              <h2>Primary intent, 3D walkthroughs &amp; house decisions on phone.</h2>
+              <h2>
+                Primary intent, 3D walkthroughs &amp; house decisions on phone.
+              </h2>
               <p>
                 Phone is a first-class Jodu surface built on Flutter, native
-                Rust FFI and Filament 3D. Sign in to open your Houses collection,
-                step through the AI-led Builder in build order (site, brief,
-                spaces, exterior and finishes), walk through the 3D house on its
-                site, and issue, compare or approve frozen revisions. Shared
-                live walkthroughs and presentation links also open for guests.
-                Precision Plans modelling stays on web and desktop.
+                Rust FFI and Filament 3D. Sign in to open your Houses
+                collection, step through the AI-led Builder in build order
+                (site, brief, spaces, exterior and finishes), walk through the
+                3D house on its site, and issue, compare or approve frozen
+                revisions. Shared live walkthroughs and presentation links also
+                open for guests. Precision Plans modelling stays on web and
+                desktop.
               </p>
               <div className="platform-actions">
                 <a
@@ -147,8 +107,8 @@ export default function Downloads() {
                   rel="noreferrer"
                   data-testid="android-download-link"
                 >
-                  <Smartphone size={16} aria-hidden="true" /> Open on Google Play{" "}
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <Smartphone size={16} aria-hidden="true" /> Open on Google
+                  Play <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
                 <span className="platform-note">
                   Connected account-based app (signed-in Jodu account required).
@@ -176,7 +136,9 @@ export default function Downloads() {
               <div className="installer-placeholder-grid">
                 <div className="installer-placeholder">
                   <strong>Windows &amp; Linux</strong>
-                  <span>Packaging in preparation · no public installer yet</span>
+                  <span>
+                    Packaging in preparation · no public installer yet
+                  </span>
                 </div>
                 <div className="installer-placeholder">
                   <strong>macOS</strong>
@@ -211,9 +173,9 @@ export default function Downloads() {
             <li>
               <Check size={16} aria-hidden="true" />
               <p>
-                Today’s live beta focuses on pre-site planning, AI-guided design,
-                connected documents, measured quantities and frozen revision
-                approvals for individual Indian residential homes.
+                Today’s live beta focuses on pre-site planning, AI-guided
+                design, connected documents, measured quantities and frozen
+                revision approvals for individual Indian residential homes.
               </p>
             </li>
             <li>
@@ -226,8 +188,8 @@ export default function Downloads() {
             <li>
               <Check size={16} aria-hidden="true" />
               <p>
-                For beta walkthroughs, domain collaboration, engineering roles or
-                investor inquiries, write to{" "}
+                For beta walkthroughs, domain collaboration, engineering roles
+                or investor inquiries, write to{" "}
                 <a className="direct-mail" href={`mailto:${company.email}`}>
                   {company.email}
                 </a>
@@ -238,7 +200,7 @@ export default function Downloads() {
         </section>
       </main>
 
-      <SiteFooter />
+      <PreviewFooter />
     </div>
   );
 }

@@ -1,7 +1,8 @@
-// Facts about Jodu Labs shown on the site. Legal details are from the certificate
+// Facts about jodulabs shown on the site. Legal details are from the certificate
 // of incorporation; publish only the town for the registered office, never the
 // street address, PAN or TAN.
 export const company = {
+  name: "jodulabs",
   legalName: "Jodulabs (OPC) Private Limited",
   cin: "U62011KA2025OPC213343",
   location: "Honavar, Uttara Kannada, Karnataka",
@@ -25,7 +26,10 @@ export const team: Person[] = [
     photo: "/company/team/guruprasad-hegde.jpg",
     bio: "Software engineer building Jodu from Honavar, Karnataka. I believe buildings should be rehearsed in software before work starts on site — not as marketing renders, and not only on high-end commercial projects, but as real, buildable models.",
     links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/guruprasad-hegde-9b6830356/" },
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/guruprasad-hegde-9b6830356/",
+      },
       { label: "X", href: "https://x.com/gruuprasad" },
       { label: "GitHub", href: "https://github.com/gruuprasad" },
     ],

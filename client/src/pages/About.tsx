@@ -1,83 +1,57 @@
-/* Design philosophy: Plain record — factual company summary, people and corporate details for visitors checking Jodu Labs directly at /company/about. */
-import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
-import JoduMark from "../components/brand/JoduMark";
-import PersonCard from "../components/PersonCard";
-import SiteFooter from "../components/SiteFooter";
-import { company, team } from "../company";
-
-const appUrl = "https://jodu.io/";
+/* Design philosophy: Plain record — factual company summary, people and corporate details for visitors checking jodulabs directly at /company/about. */
+import { useEffect } from "react";
+import { PreviewFooter, PreviewHeader } from "../components/PreviewChrome";
+import { company } from "../company";
+import "../company-layout.css";
 
 export default function About() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   useEffect(() => {
-    document.title = "About | Jodu Labs";
+    document.title = `About | ${company.name}`;
+    if (window.location.hash !== "#founder-note") return;
+    const frame = requestAnimationFrame(() =>
+      document.getElementById("founder-note")?.scrollIntoView()
+    );
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
-    <div className="utility-page">
-      <a className="visually-hidden skip-link" href="#about-heading">
-        Skip to main content
-      </a>
+    <div className="utility-page jc-about">
+      <PreviewHeader current="about" />
 
-      <header className="site-nav">
-        <a className="brand" href="/company/">
-          <JoduMark />
-          <span className="brand-word">jodu</span>
-        </a>
-        <nav
-          id="about-nav"
-          className={`desktop-nav ${menuOpen ? "is-open" : ""}`}
-          aria-label="Primary"
-          onClick={() => setMenuOpen(false)}
-        >
-          <a href="/company/#thesis">Thesis</a>
-          <a href="/company/#architecture">Architecture</a>
-          <a href="/company/#stage">Horizon &amp; stage</a>
-          <a href="/company/downloads">Platform status</a>
-          <a className="is-active" href="/company/about">
-            About
-          </a>
-          <a href="/company/#connect">Connect</a>
-        </nav>
-        <a className="nav-cta" href={appUrl} target="_blank" rel="noreferrer">
-          Live beta <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="about-nav"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </button>
-      </header>
-
-      <main className="about-main">
-        <p className="eyebrow">Jodu Labs · Company record</p>
+      <main className="about-main" id="main-content" tabIndex={-1}>
+        <p className="eyebrow">{company.name} · Company record</p>
         <h1 className="about-title" id="about-heading" tabIndex={-1}>
-          About Jodu Labs
+          About {company.name}
         </h1>
         <p className="about-intro">
-          Jodu Labs is an Indian software company building AI-first tools to
-          rehearse real, buildable construction in software before work starts on
-          site — starting with individual residential homes in India.{" "}
-          <a className="text-link" href="/company/#thesis">
-            Read the full company thesis <ArrowRight size={14} aria-hidden="true" />
-          </a>
+          We build Jodu from Honavar, Karnataka. Our work starts with helping
+          people plan individual homes before construction begins.
         </p>
 
-        <div className="about-grid">
-          <section className="about-card">
-            <h2 className="about-label">Team &amp; advisory</h2>
-            {team.map(person => (
-              <PersonCard person={person} key={person.name} />
-            ))}
-          </section>
+        <section
+          className="jc-note"
+          id="founder-note"
+          aria-labelledby="story-heading"
+        >
+          <h2 id="story-heading">Why we built Jodu</h2>
+          <p>
+            We built Jodu to rehearse building a house in software before work
+            starts on site. Building a home costs a lot, and families often have
+            to make big decisions from a rough sketch. We wanted the people
+            planning the house to have a clearer picture of what they were
+            building.
+          </p>
+          <p>
+            In Kannada, Jodu can mean “twin” and “join.” The twin is a version
+            of the house in software. It gives the homeowner, designer, engineer
+            and builder one plan to work from together.
+          </p>
+          <p className="jf-signature">
+            Guruprasad Hegde <span>Founder of {company.name}</span>
+          </p>
+        </section>
 
+        <div className="about-record">
           <section className="about-card">
             <h2 className="about-label">Recognition &amp; corporate details</h2>
             <img
@@ -116,7 +90,7 @@ export default function About() {
         </div>
       </main>
 
-      <SiteFooter />
+      <PreviewFooter />
     </div>
   );
 }
