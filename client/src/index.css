@@ -1184,6 +1184,250 @@ p {
   }
 }
 
+/* Minimal 3-section company page (/company) — zero boxed cards, borders, or shadows */
+.minimal-shell {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+.minimal-nav {
+  width: min(1320px, calc(100% - 96px));
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 84px;
+}
+.minimal-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.minimal-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s;
+}
+.minimal-nav-links a:hover {
+  color: var(--ink);
+}
+
+/* Section A — Split Hero (text left, 3D house right) */
+.minimal-hero {
+  width: min(1320px, calc(100% - 96px));
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 64px;
+  align-items: center;
+  min-height: calc(100svh - 120px);
+  padding: 40px 0 72px;
+}
+.minimal-hero-copy h1 {
+  font-family: "Source Serif 4", serif;
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0 0 28px;
+}
+.minimal-hero-copy h1:focus {
+  outline: none;
+}
+.minimal-hero-copy p {
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 34ch;
+  margin: 0;
+}
+.minimal-hero-visual {
+  position: relative;
+  background: #e6e8df;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.minimal-explore {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f7f7f0e8;
+  border: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background 0.15s, color 0.15s;
+}
+.minimal-explore:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Section B — Thesis (single column, 60ch max, generous vertical breathing room) */
+.minimal-thesis {
+  width: min(1320px, calc(100% - 96px));
+  margin: auto;
+  padding: 96px 0 120px;
+}
+.thesis-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 60ch;
+  display: grid;
+  gap: 88px;
+}
+.thesis-item h2 {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.thesis-item p {
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Section C — People + Contact (quiet, footer-level) */
+.minimal-people {
+  width: min(1320px, calc(100% - 96px));
+  margin: auto;
+  padding: 64px 0 72px;
+  border-top: 1px solid var(--line);
+  max-width: 1320px;
+}
+.people-list {
+  list-style: none;
+  margin: 0 0 36px;
+  padding: 0;
+  max-width: 60ch;
+  display: grid;
+  gap: 18px;
+}
+.people-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.people-row strong {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-right: 12px;
+}
+.people-row span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.people-links {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.people-links a:hover,
+.minimal-contact a:hover,
+.minimal-footer-links a:hover {
+  color: var(--ink);
+}
+.minimal-recognition {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+.minimal-contact {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 60ch;
+  margin: 0;
+}
+.minimal-contact a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--ink);
+}
+
+.minimal-footer {
+  width: min(1320px, calc(100% - 96px));
+  margin: auto;
+  padding: 28px 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.minimal-footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .minimal-nav,
+  .minimal-hero,
+  .minimal-thesis,
+  .minimal-people,
+  .minimal-footer {
+    width: calc(100% - 48px);
+  }
+  .minimal-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    min-height: auto;
+    padding: 36px 0 56px;
+  }
+  .minimal-thesis {
+    padding: 64px 0 88px;
+  }
+  .thesis-list {
+    gap: 64px;
+  }
+}
+
+@media (max-width: 600px) {
+  .minimal-nav,
+  .minimal-hero,
+  .minimal-thesis,
+  .minimal-people,
+  .minimal-footer {
+    width: calc(100% - 36px);
+  }
+  .minimal-nav {
+    min-height: 70px;
+  }
+  .minimal-nav-links {
+    gap: 18px;
+    font-size: 13px;
+  }
+  .minimal-hero-copy h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+  .minimal-hero-visual {
+    aspect-ratio: 16 / 11;
+  }
+  .thesis-list {
+    gap: 52px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
