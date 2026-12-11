@@ -68,6 +68,139 @@
 .jf-skip:not(:focus) {
   clip-path: inset(50%);
 }
+/* Award strip above the header: scrolls unless the visitor prefers reduced
+   motion, pauses on hover/focus, and has a pause button (WCAG 2.2.2). */
+.jf-announce {
+  display: flex;
+  background: #0d3438;
+  color: #fff;
+  font-size: 0.86rem;
+}
+.jf-announce-link {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.jf-announce-link:focus-visible,
+.jf-announce-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+.jf-announce-viewport {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.jf-announce-track,
+.jf-announce-group {
+  display: flex;
+  flex-shrink: 0;
+}
+.jf-announce-group {
+  min-width: 100vw;
+  justify-content: space-around;
+}
+.jf-announce-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 2.25rem;
+  white-space: nowrap;
+}
+.jf-announce-item strong {
+  font-weight: 600;
+}
+.jf-announce-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #f4c95d;
+}
+.jf-announce-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.jf-announce-more svg {
+  width: 14px;
+  height: 14px;
+}
+.jf-announce-link:hover .jf-announce-more {
+  color: #f4c95d;
+}
+.jf-announce-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid #ffffff33;
+  background: transparent;
+  color: #fff;
+}
+.jf-announce-toggle:hover {
+  background: #175258;
+}
+.jf-announce-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-announce-viewport {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 32px,
+      #000 calc(100% - 32px),
+      transparent
+    );
+  }
+  .jf-announce-track {
+    animation: jf-announce-scroll 38s linear infinite;
+  }
+  .jf-announce:hover .jf-announce-track,
+  .jf-announce:focus-within .jf-announce-track,
+  .jf-announce[data-paused] .jf-announce-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes jf-announce-scroll {
+  to {
+    translate: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-announce .jf-announce-copy,
+  .jf-announce-toggle {
+    display: none;
+  }
+  .jf-announce-track,
+  .jf-announce-group {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+  .jf-announce-item {
+    display: block;
+    white-space: normal;
+    text-align: center;
+    padding-inline: 18px;
+  }
+  .jf-announce-icon {
+    display: inline;
+    vertical-align: -3px;
+    margin-right: 6px;
+  }
+  .jf-announce-more {
+    margin-left: 6px;
+    vertical-align: bottom;
+  }
+}
 .jf-footer {
   border-top: 1px solid var(--jf-line);
   padding: 16px 0 26px;

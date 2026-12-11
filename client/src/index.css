@@ -977,6 +977,26 @@ p {
   padding: 0;
   list-style: none;
 }
+.recognition-award {
+  margin-bottom: 22px;
+}
+.award-source {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.award-source:hover {
+  color: #557330;
+}
+.award-source svg {
+  width: 15px;
+  height: 15px;
+}
 .recognition-badge {
   display: block;
   width: min(100%, 200px);

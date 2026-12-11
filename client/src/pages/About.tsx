@@ -1,15 +1,17 @@
 /* Design philosophy: Plain record — factual company summary, people and corporate details for visitors checking jodulabs directly at /company/about. */
 import { useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { PreviewFooter, PreviewHeader } from "../components/PreviewChrome";
-import { company } from "../company";
+import { award, company } from "../company";
 import "../company-layout.css";
 
 export default function About() {
   useEffect(() => {
     document.title = `About | ${company.name}`;
-    if (window.location.hash !== "#founder-note") return;
+    const target = window.location.hash.slice(1);
+    if (!target) return;
     const frame = requestAnimationFrame(() =>
-      document.getElementById("founder-note")?.scrollIntoView()
+      document.getElementById(target)?.scrollIntoView()
     );
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -52,8 +54,21 @@ export default function About() {
         </section>
 
         <div className="about-record">
-          <section className="about-card">
+          <section className="about-card" id="recognition">
             <h2 className="about-label">Recognition &amp; corporate details</h2>
+            <dl className="fact-dl recognition-award">
+              <div>
+                <dt>Award</dt>
+                <dd>
+                  {award.title}, {award.event}. Awarded to {company.name} for
+                  Jodu and announced on stage at {award.stage}.
+                  <a className="award-source" href={award.announcement}>
+                    See Clerwell’s announcement on LinkedIn
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            </dl>
             <img
               className="recognition-badge"
               src="/company/recognition/nvidia-inception-program-badge.svg"

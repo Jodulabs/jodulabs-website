@@ -10,6 +10,18 @@ export const company = {
 };
 export const privacyUrl = "https://jodu.io/privacy";
 
+// Shown in the scrolling strip above every page header and in the recognition
+// card on About. Awarded to jodulabs for Jodu; prize announced at ADC 2026.
+export const award = {
+  title: "Most Unique Product",
+  event: "Clerwell Ignite 2026",
+  stage: "ADC 2026",
+  href: "/company/about#recognition",
+  // Clerwell's own announcement, linked from About as the source.
+  announcement:
+    "https://www.linkedin.com/posts/clerwellignite-founders-ai-share-7534569728179134464-9Zr7/",
+};
+
 export type Person = {
   name: string;
   role: string;
